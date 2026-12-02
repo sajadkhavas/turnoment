@@ -168,3 +168,4 @@ export type GamingCenterDiscoveryPageData = z.infer<typeof gamingCenterDiscovery
 export interface GamingCenterDiscoveryRepository {
   getDiscovery(query: GamingCenterDiscoveryQuery): Promise<GamingCenterDiscoveryPageData>;
 }
+

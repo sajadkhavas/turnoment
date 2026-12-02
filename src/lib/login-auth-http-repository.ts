@@ -207,3 +207,4 @@ export class ApiLoginAuthRepository implements LoginAuthRepository {
     throw new LoginAuthHttpError(response.status);
   }
 }
+

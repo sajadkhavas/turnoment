@@ -172,3 +172,4 @@ export type PublicPlayerProfileLoadResult =
 export interface PublicPlayerProfileRepository {
   getByUsername(username: string): Promise<PublicPlayerProfileLoadResult>;
 }
+

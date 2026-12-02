@@ -116,3 +116,4 @@ if (playerRivalriesPageSchema.safeParse(impossibleSummary).success) {
 }
 
 console.log("F12 Player Rivalries contract checks passed.");
+

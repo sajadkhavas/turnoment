@@ -122,3 +122,4 @@ if (myMatchesPageSchema.safeParse(impossibleSummary).success) {
 }
 
 console.log("My Matches runtime contract checks passed.");
+

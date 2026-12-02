@@ -73,3 +73,4 @@ const invalidRanking = gameDetailSchema.safeParse({
 assert.equal(invalidRanking.success, false, "negative player rating must be rejected");
 
 console.log("Game detail contract and final-copy checks passed.");
+

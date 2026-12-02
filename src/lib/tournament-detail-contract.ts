@@ -36,7 +36,10 @@ const capacitySchema = z
       ctx.addIssue({ code: z.ZodIssueCode.custom, message: "registered cannot exceed capacity" });
     }
     if (value.remaining !== Math.max(0, value.limit - value.registered)) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "remaining must match capacity totals" });
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "remaining must match capacity totals",
+      });
     }
   });
 
@@ -92,7 +95,7 @@ const bracketCompetitorSchema = z.object({
 const bracketMatchSchema = z.object({
   id: z.string().min(1),
   label: z.string().min(1),
-  state: z.enum(["scheduled", "live", "completed"]),
+  state: z.enum(["scheduled", "live", "completed", "cancelled"]),
   sideA: bracketCompetitorSchema.nullable(),
   sideB: bracketCompetitorSchema.nullable(),
 });
@@ -133,6 +136,18 @@ export const tournamentDetailSchema = z.object({
   capacity: capacitySchema,
   entryFee: moneySchema,
   fixedPrize: moneySchema,
+  organizerPayment: z
+    .object({
+      currency: z.literal("TOMAN"),
+      teamSize: z.number().int().positive().optional(),
+      capacityUnit: z.enum(["teams", "players"]).optional(),
+      prizes: z.array(z.object({ place: z.number().int(), amount: z.number().int() })),
+      terms: z.string(),
+      entryCollection: z.literal("center"),
+      prizePayer: z.literal("center"),
+    })
+    .nullable()
+    .optional(),
   ruleset: z.object({
     id: z.string().min(1),
     version: z.string().min(1),
@@ -238,3 +253,4 @@ export type TournamentRegistrationContext = z.infer<typeof tournamentRegistratio
 export type RegistrationRequest = z.infer<typeof registrationRequestSchema>;
 export type RegistrationActionResult = z.infer<typeof registrationActionResultSchema>;
 export type RegistrationAvailability = z.infer<typeof registrationAvailabilitySchema>;
+

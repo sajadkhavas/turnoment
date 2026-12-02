@@ -7,3 +7,4 @@ export const playerProfileRepository: PlayerProfileRepository =
   getDataAdapterMode() === "api"
     ? new ApiPlayerProfileRepository()
     : new MockPlayerProfileRepository();
+

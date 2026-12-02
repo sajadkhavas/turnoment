@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/brand-logo";
 import { Link } from "@tanstack/react-router";
 import {
   ChevronLeft,
@@ -12,6 +13,8 @@ import {
   X,
 } from "lucide-react";
 import { useState } from "react";
+import { avatarSource } from "@/lib/player-avatar";
+import { useAccountNavigation } from "@/lib/use-account-navigation";
 
 import {
   Dialog,
@@ -27,28 +30,34 @@ const nav = [
   { to: "/tournaments", label: "مسابقات", icon: Trophy },
   { to: "/games", label: "بازی‌ها", icon: Gamepad2 },
   { to: "/centers", label: "گیم‌نت‌ها", icon: MapPin },
+  { to: "/teams", label: "تیم‌ها", icon: Users },
   { to: "/ranking", label: "رتبه‌بندی", icon: Medal },
   { to: "/host", label: "میزبان شو", icon: Users },
 ] as const;
 
 export function TournamentHeader() {
   const [open, setOpen] = useState(false);
+  const { label: accountLabel, avatarUrl, ...accountLink } = useAccountNavigation();
+  const photo = avatarSource(avatarUrl);
+  const [failedPhoto, setFailedPhoto] = useState<string>();
+  const accountPhoto = photo && photo !== failedPhoto ? (
+    <img src={photo} alt="" width={32} height={32}
+      className="size-8 shrink-0 rounded-full object-cover"
+      onError={() => setFailedPhoto(photo)} />
+  ) : null;
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
       <div className="h-[2px] w-full rgb-strip" />
 
       {/* Mobile header */}
-      <div
-        className="relative h-16 border-b border-white/5 px-4 lg:hidden"
-        dir="ltr"
-      >
+      <div className="grid h-16 grid-cols-[minmax(0,1fr)_minmax(0,9.5rem)_minmax(0,1fr)] items-center gap-1.5 border-b border-white/5 px-3 lg:hidden" dir="ltr">
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
             <button
               type="button"
               aria-label="باز کردن منو"
-              className="absolute left-4 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-2xl border border-white/10 bg-surface/80 shadow-lg backdrop-blur-xl transition-all hover:border-primary/40 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="grid h-11 w-11 justify-self-start place-items-center rounded-2xl border border-white/10 bg-surface/80 shadow-lg backdrop-blur-xl transition-all hover:border-primary/40 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -58,23 +67,17 @@ export function TournamentHeader() {
             dir="rtl"
             className="left-0 top-0 h-dvh w-[86vw] max-w-[360px] translate-x-0 translate-y-0 overflow-hidden rounded-none border-y-0 border-l-0 border-r border-primary/20 bg-background/95 p-0 shadow-[0_0_80px_rgba(124,58,237,0.18)] backdrop-blur-2xl sm:max-w-[360px] sm:rounded-none [&>button]:hidden"
           >
-            <DialogTitle className="sr-only">
-              منوی اصلی Turnoment
-            </DialogTitle>
+            <DialogTitle className="sr-only">منوی اصلی تورنو مچ</DialogTitle>
 
             <DialogDescription className="sr-only">
-              دسترسی به بخش‌های اصلی پلتفرم Turnoment
+              دسترسی به بخش‌های اصلی پلتفرم تورنو مچ
             </DialogDescription>
 
             <div className="relative border-b border-white/10 px-5 pb-5 pt-6">
               <div className="absolute inset-0 bg-gradient-to-bl from-primary/15 via-transparent to-secondary/10" />
 
               <div className="relative flex items-center justify-between">
-                <img
-                  src="/brand/turnoment-logo.png"
-                  alt="Turnoment"
-                  className="h-11 w-auto object-contain"
-                />
+                <BrandLogo />
 
                 <DialogClose asChild>
                   <button
@@ -103,8 +106,7 @@ export function TournamentHeader() {
                     onClick={() => setOpen(false)}
                     className="group flex min-h-14 items-center gap-3 rounded-2xl border border-transparent px-3 text-sm font-medium text-muted-foreground transition-all hover:border-white/10 hover:bg-white/[0.04] hover:text-foreground"
                     activeProps={{
-                      className:
-                        "border-primary/20 bg-primary/10 text-primary",
+                      className: "border-primary/20 bg-primary/10 text-primary",
                     }}
                   >
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-surface/80 transition-colors group-hover:border-primary/30 group-hover:bg-primary/10">
@@ -121,12 +123,13 @@ export function TournamentHeader() {
 
             <div className="mt-auto border-t border-white/10 p-4">
               <Link
-                to="/login"
+                {...accountLink}
+                preload={false}
                 onClick={() => setOpen(false)}
-                className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-primary to-secondary px-4 text-sm font-black text-white shadow-[0_10px_30px_rgba(124,58,237,0.25)]"
+                className={accountPhoto ? "flex min-h-12 items-center justify-center gap-2 rounded-2xl px-4 font-black !min-h-11 !min-w-11 !px-1 justify-center text-foreground hover:text-primary focus-visible:outline-2 focus-visible:outline-primary" : "flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-primary to-secondary px-4 text-sm font-black text-white shadow-[0_10px_30px_rgba(124,58,237,0.25)]"}
               >
-                <LogIn className="h-4 w-4" />
-                ورود بازیکن
+                {!accountPhoto && <LogIn className="h-4 w-4" />}
+                <span className="inline-flex items-center gap-1.5">{accountPhoto ? <span className="flex flex-col items-center gap-0.5">{accountPhoto}<span className="whitespace-nowrap text-[10px] font-medium leading-3">{accountLabel}</span></span> : accountLabel}</span>
               </Link>
             </div>
           </DialogContent>
@@ -135,23 +138,20 @@ export function TournamentHeader() {
         {/* centered logo */}
         <Link
           to="/"
-          aria-label="Turnoment — خانه"
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          aria-label="تورنو مچ — خانه"
+          className="flex min-w-0 items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
-          <img
-            src="/brand/turnoment-logo.png"
-            alt="Turnoment"
-            className="h-auto w-[98px] object-contain max-[360px]:w-[84px]"
-          />
+          <BrandLogo compact />
         </Link>
 
         {/* right CTA */}
         <Link
-          to="/tournaments"
+          {...accountLink}
+          preload={false}
           dir="rtl"
-          className="absolute right-4 top-1/2 inline-flex min-h-10 -translate-y-1/2 items-center rounded-xl bg-primary px-3 text-xs font-black text-primary-foreground shadow-[0_8px_25px_rgba(124,58,237,0.25)] transition-transform active:scale-95 max-[360px]:px-2"
+          className={accountPhoto ? "inline-flex min-h-11 max-w-full items-center justify-self-end rounded-xl px-2 font-black transition-transform active:scale-95 max-[360px]:px-2 !min-h-11 !min-w-11 !px-1 justify-center text-foreground hover:text-primary focus-visible:outline-2 focus-visible:outline-primary" : "inline-flex min-h-11 max-w-full items-center justify-self-end rounded-xl bg-primary px-2 text-[11px] font-black text-primary-foreground shadow-[0_8px_25px_rgba(124,58,237,0.25)] transition-transform active:scale-95 max-[360px]:px-2"}
         >
-          مشاهده مسابقات
+          <span className="inline-flex items-center gap-1.5">{accountPhoto ? <span className="flex flex-col items-center gap-0.5">{accountPhoto}<span className="whitespace-nowrap text-[10px] font-medium leading-3">{accountLabel}</span></span> : accountLabel}</span>
         </Link>
       </div>
 
@@ -159,20 +159,13 @@ export function TournamentHeader() {
       <div className="container mx-auto hidden h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 lg:grid">
         <Link
           to="/"
-          aria-label="Turnoment — خانه"
+          aria-label="تورنو مچ — خانه"
           className="flex min-w-0 shrink-0 items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <img
-            src="/brand/turnoment-logo.png"
-            alt="Turnoment"
-            className="h-11 w-auto object-contain"
-          />
+          <BrandLogo />
         </Link>
 
-        <nav
-          className="flex items-center justify-center gap-1"
-          aria-label="ناوبری اصلی"
-        >
+        <nav className="flex items-center justify-center gap-1" aria-label="ناوبری اصلی">
           {nav.map((item) => (
             <Link
               key={item.label}
@@ -186,20 +179,15 @@ export function TournamentHeader() {
 
         <div className="flex shrink-0 items-center gap-2">
           <Link
-            to="/login"
-            className="inline-flex min-h-10 items-center rounded-lg border border-border bg-surface px-4 text-sm font-bold transition-colors hover:border-primary/60 hover:text-primary"
+            {...accountLink}
+            preload={false}
+            className={accountPhoto ? "inline-flex min-h-10 items-center rounded-lg px-4 font-bold transition-all !min-h-11 !min-w-11 !px-1 justify-center text-foreground hover:text-primary focus-visible:outline-2 focus-visible:outline-primary" : "inline-flex min-h-10 items-center rounded-lg bg-primary px-4 text-sm font-bold text-primary-foreground transition-all hover:glow-violet-strong"}
           >
-            ورود بازیکن
-          </Link>
-
-          <Link
-            to="/tournaments"
-            className="inline-flex min-h-10 items-center rounded-lg bg-primary px-4 text-sm font-bold text-primary-foreground transition-all hover:glow-violet-strong"
-          >
-            مشاهده مسابقات
+            <span className="inline-flex items-center gap-1.5">{accountPhoto ? <span className="flex flex-col items-center gap-0.5">{accountPhoto}<span className="whitespace-nowrap text-[10px] font-medium leading-3">{accountLabel}</span></span> : accountLabel}</span>
           </Link>
         </div>
       </div>
     </header>
   );
 }
+

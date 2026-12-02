@@ -250,3 +250,4 @@ export function validateCreateChallengeDraft(data: ChallengeHubPageData, draft: 
   if (draft.note.trim().length > data.creation.noteMaxLength) errors.note = `یادداشت نمی‌تواند بیشتر از ${data.creation.noteMaxLength} کاراکتر باشد.`;
   return errors;
 }
+

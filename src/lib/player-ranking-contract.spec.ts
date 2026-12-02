@@ -110,3 +110,4 @@ wrongPages.pagination.totalPages = 4;
 assert.equal(playerRankingPageSchema.safeParse(wrongPages).success, false);
 
 console.log("player-ranking contract checks passed");
+

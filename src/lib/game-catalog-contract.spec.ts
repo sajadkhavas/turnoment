@@ -47,3 +47,4 @@ const privateLeak = { ...page, phone: "09120000000" };
 assert.equal(gameCatalogPageSchema.safeParse(privateLeak).success, false);
 
 console.log("game-catalog contract checks passed");
+

@@ -21,3 +21,4 @@ assert.throws(
 );
 
 console.log("data-adapter checks passed");
+

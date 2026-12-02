@@ -7,3 +7,4 @@ export const gameDetailRepository: GameDetailRepository =
   getDataAdapterMode() === "api"
     ? new ApiGameDetailRepository()
     : new FixtureGameDetailRepository();
+

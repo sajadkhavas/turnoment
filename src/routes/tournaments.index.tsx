@@ -15,7 +15,7 @@ import {
 } from "@/lib/tournament-discovery-contract";
 import { tournamentDiscoveryRepository } from "@/lib/tournament-discovery-repository";
 
-const TITLE = "تورنمنت‌ها و مسابقات گیمینگ حضوری | Turnoment";
+const TITLE = "تورنمنت‌ها و مسابقات گیمینگ حضوری | تورنو مچ";
 const DESCRIPTION = "تورنمنت‌ها و مسابقات گیمینگ حضوری را بر اساس بازی، شهر، زمان، وضعیت ثبت‌نام و هزینه پیدا کن و برای جزئیات کامل وارد صفحه هر مسابقه شو.";
 
 export const Route = createFileRoute("/tournaments/")({

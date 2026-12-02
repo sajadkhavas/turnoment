@@ -176,3 +176,4 @@ export function buildGamingCenterLocalBusinessJsonLd(center: GamingCenterDetailD
     ...(center.coverImage && /^https?:\/\//i.test(center.coverImage) ? { image: [center.coverImage] } : {}),
   } as const;
 }
+

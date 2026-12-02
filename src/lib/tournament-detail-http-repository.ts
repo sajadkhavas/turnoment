@@ -94,3 +94,4 @@ export class ApiTournamentDetailRepository implements TournamentDetailRepository
     throw new Error(`Tournament registration request failed with HTTP ${response.status}.`);
   }
 }
+

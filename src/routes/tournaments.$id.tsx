@@ -25,14 +25,14 @@ export const Route = createFileRoute("/tournaments/$id")({
     if (!loaderData) {
       return {
         meta: [
-          { title: "مسابقه پیدا نشد | Turnoment" },
+          { title: "مسابقه پیدا نشد | تورنو مچ" },
           { name: "robots", content: "noindex,nofollow" },
         ],
       };
     }
 
     const { tournament } = loaderData;
-    const title = `${tournament.title} | تورنمنت ${tournament.game.name} | Turnoment`;
+    const title = `${tournament.title} | تورنمنت ${tournament.game.name} | تورنو مچ`;
     const description = `جزئیات ${tournament.title}؛ تورنمنت ${tournament.game.name} در ${tournament.venue.name}، ${tournament.venue.city}. زمان برگزاری ${tournament.schedule.displayDate} ساعت ${tournament.schedule.displayTime}. قوانین، ظرفیت، شرکت‌کنندگان و وضعیت ثبت‌نام را ببینید.`;
     const canonical = `/tournaments/${tournament.slug}`;
 
@@ -44,7 +44,7 @@ export const Route = createFileRoute("/tournaments/$id")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
-        { property: "og:site_name", content: "Turnoment" },
+        { property: "og:site_name", content: "تورنو مچ" },
         { property: "og:url", content: canonical },
         ...(tournament.heroImage
           ? [{ property: "og:image", content: tournament.heroImage }]

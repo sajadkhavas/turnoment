@@ -6,3 +6,4 @@ export const myMatchesRepository: MyMatchesRepository =
   getDataAdapterMode() === "api"
     ? new ApiMyMatchesRepository()
     : new MockMyMatchesRepository();
+

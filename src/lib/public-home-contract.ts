@@ -3,7 +3,7 @@ import { z } from "zod";
 const stableIdSchema = z.string().trim().regex(/^[A-Za-z0-9_-]{1,128}$/);
 const slugSchema = z.string().trim().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const labelSchema = z.string().trim().min(1).max(240);
-const imageSchema = z.string().trim().min(1).max(1000);
+const imageSchema = z.string().trim().min(1).max(2048);
 const nonNegativeIntSchema = z.number().int().nonnegative();
 
 export const publicHomeTournamentRegistrationStateSchema = z.enum(["open", "filling", "closed", "unavailable"]);
@@ -223,3 +223,4 @@ export function compactHomeFinderSearch(input: { game: string; city: string; dat
     date: publicHomeDateBucketSchema.safeParse(input.date).success ? (input.date as PublicHomeDateBucket) : undefined,
   };
 }
+

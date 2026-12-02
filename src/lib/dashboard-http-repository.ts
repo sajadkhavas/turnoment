@@ -11,6 +11,7 @@ const identitySchema = z.object({
   primaryGame: z.string(),
   statusLabel: z.string(),
   avatarInitials: z.string(),
+  avatarUrl: z.string().nullable().optional(),
 });
 
 const snapshotSchema = z.object({
@@ -166,3 +167,4 @@ export class ApiPlayerDashboardRepository implements PlayerDashboardRepository {
     return playerDashboardSchema.parse(await response.json()) as PlayerDashboard;
   }
 }
+

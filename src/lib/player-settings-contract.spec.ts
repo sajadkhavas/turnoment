@@ -75,3 +75,4 @@ assert(stale.settings.revision === saved.settings.revision, "Stale result must r
 assert(stale.settings.optional.challenge, "Stale write must not overwrite the already-saved authoritative settings.");
 
 console.log("F11 Player Settings contract checks passed.");
+

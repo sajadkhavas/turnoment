@@ -298,3 +298,4 @@ export class FixtureTournamentDetailRepository implements TournamentDetailReposi
 export function canonicalTournamentSlug(identifier: string) {
   return findTournament(identifier)?.slug ?? null;
 }
+

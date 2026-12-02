@@ -7,3 +7,4 @@ export const playerNotificationsRepository: PlayerNotificationsRepository =
   getDataAdapterMode() === "api"
     ? new ApiPlayerNotificationsRepository()
     : new MockPlayerNotificationsRepository();
+

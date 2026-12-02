@@ -60,3 +60,4 @@ assertThrows(
 );
 
 console.log("F07 OTP Login contract checks passed.");
+

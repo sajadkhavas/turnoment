@@ -36,3 +36,4 @@ export class ApiGamingCenterDetailRepository implements GamingCenterDetailReposi
     return parsed;
   }
 }
+

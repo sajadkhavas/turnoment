@@ -7,3 +7,4 @@ export const playerSettingsRepository: PlayerSettingsRepository =
   getDataAdapterMode() === "api"
     ? new ApiPlayerSettingsRepository()
     : new MockPlayerSettingsRepository();
+

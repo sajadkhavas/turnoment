@@ -83,3 +83,4 @@ if (myTournamentsPageSchema.safeParse(impossiblePagination).success) {
 }
 
 console.log("My Tournaments runtime contract checks passed.");
+

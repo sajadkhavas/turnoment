@@ -209,3 +209,4 @@ export type PlayerTeamsLoadResult = z.infer<typeof playerTeamsLoadResultSchema>;
 export interface PlayerTeamsRepository {
   getTeams(query: PlayerTeamsQuery): Promise<PlayerTeamsLoadResult>;
 }
+

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -46,7 +46,18 @@ export function ChallengeCreateDialog({
   const [note, setNote] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
+  const searchGeneration = useRef(0);
+
+  const invalidateSearch = () => {
+    searchGeneration.current += 1;
+    setSearchPending(false);
+    setSearchMessage(null);
+    setOpponents([]);
+    setOpponentPlayerId("");
+  };
+
   const reset = () => {
+    invalidateSearch();
     const game = data.creation.games[0];
     setGameId(game?.gameId ?? "");
     setFormatId(game?.formats[0]?.formatId ?? "");
@@ -59,6 +70,7 @@ export function ChallengeCreateDialog({
   };
 
   const changeGame = (value: string) => {
+    invalidateSearch();
     const game = data.creation.games.find((candidate) => candidate.gameId === value);
     setGameId(value);
     setFormatId(game?.formats[0]?.formatId ?? "");
@@ -69,6 +81,10 @@ export function ChallengeCreateDialog({
   };
 
   const search = async () => {
+    const generation = ++searchGeneration.current;
+    setSearchPending(false);
+    setOpponents([]);
+    setOpponentPlayerId("");
     setSearchMessage(null);
     setFieldErrors((current) => ({ ...current, opponent: undefined }));
     if (!selectedGame) return;
@@ -80,6 +96,7 @@ export function ChallengeCreateDialog({
     setSearchPending(true);
     try {
       const action = await onSearchOpponents({ query: query.trim(), gameId: selectedGame.gameId });
+      if (generation !== searchGeneration.current) return;
       if (action.outcome === "results") {
         setOpponents(action.items);
         setSearchMessage(action.items.length ? null : "بازیکن واجد شرایطی با این عبارت پیدا نشد.");
@@ -88,10 +105,14 @@ export function ChallengeCreateDialog({
         setSearchMessage(action.message);
       }
     } catch {
-      setOpponents([]);
-      setSearchMessage("جست‌وجوی حریف انجام نشد. دوباره تلاش کن.");
+      if (generation === searchGeneration.current) {
+        setOpponents([]);
+        setSearchMessage("جست‌وجوی حریف انجام نشد. دوباره تلاش کن.");
+      }
     } finally {
-      setSearchPending(false);
+      if (generation === searchGeneration.current) {
+        setSearchPending(false);
+      }
     }
   };
 
@@ -118,24 +139,27 @@ export function ChallengeCreateDialog({
 
   return (
     <Dialog open={open} onOpenChange={(next) => { onOpenChange(next); if (!next && !pending) reset(); }}>
-      <DialogContent dir="rtl" className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
+      <DialogContent dir="rtl" className="max-h-[85dvh] w-[calc(100%-1.5rem)] max-w-xl overflow-x-hidden overflow-y-auto rounded-2xl border border-violet-400/20 p-3 sm:p-6">
         <DialogHeader className="text-right sm:text-right">
+          <p dir="ltr" className="text-right text-[9px] font-black tracking-widest text-violet-400">
+            CHALLENGE / NEW INVITATION
+          </p>
           <DialogTitle>ایجاد چالش جدید</DialogTitle>
-          <DialogDescription>حریف را از نتیجه جست‌وجو انتخاب کن؛ سپس بازی و فرمت Match را مشخص کن.</DialogDescription>
+          <DialogDescription>حریف را از نتیجه جست‌وجو انتخاب کن؛ سپس بازی و فرمت مسابقه را مشخص کن.</DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4">
           <label className="block text-xs font-bold">
             <span className="mb-1.5 block text-muted-foreground">بازی</span>
-            <select value={gameId} onChange={(event) => changeGame(event.target.value)} className="h-11 w-full rounded-lg border border-border bg-elevated px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <select value={gameId} disabled={pending} onChange={(event) => changeGame(event.target.value)} className="h-11 w-full rounded-lg border border-border bg-elevated px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
               {data.creation.games.map((game) => <option key={game.gameId} value={game.gameId}>{game.name}</option>)}
             </select>
             {fieldErrors.game ? <span className="mt-1 block text-[11px] text-destructive">{fieldErrors.game}</span> : null}
           </label>
 
           <label className="block text-xs font-bold">
-            <span className="mb-1.5 block text-muted-foreground">فرمت Match</span>
-            <select value={formatId} onChange={(event) => { setFormatId(event.target.value); setFieldErrors((current) => ({ ...current, format: undefined })); }} className="h-11 w-full rounded-lg border border-border bg-elevated px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <span className="mb-1.5 block text-muted-foreground">فرمت مسابقه</span>
+            <select value={formatId} disabled={pending} onChange={(event) => { setFormatId(event.target.value); setFieldErrors((current) => ({ ...current, format: undefined })); }} className="h-11 w-full rounded-lg border border-border bg-elevated px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
               {selectedGame?.formats.map((format) => <option key={format.formatId} value={format.formatId}>{format.label}</option>)}
             </select>
             {fieldErrors.format ? <span className="mt-1 block text-[11px] text-destructive">{fieldErrors.format}</span> : null}
@@ -144,8 +168,8 @@ export function ChallengeCreateDialog({
           <div>
             <label htmlFor="challenge-opponent-search" className="text-xs font-bold text-muted-foreground">جست‌وجوی حریف</label>
             <div className="mt-1.5 flex gap-2">
-              <input id="challenge-opponent-search" value={query} onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); void search(); } }} placeholder="گیم‌تگ یا نام کاربری" autoComplete="off" className="h-11 min-w-0 flex-1 rounded-lg border border-border bg-elevated px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring" />
-              <Button type="button" variant="outline" className="min-h-11" disabled={searchPending} onClick={() => void search()}><Search className="h-4 w-4" aria-hidden="true" />{searchPending ? "در حال جست‌وجو" : "جست‌وجو"}</Button>
+              <input id="challenge-opponent-search" value={query} disabled={pending} onChange={(event) => { invalidateSearch(); setQuery(event.target.value); }} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); void search(); } }} placeholder="گیم‌تگ یا نام کاربری" autoComplete="off" className="h-11 min-w-0 flex-1 rounded-lg border border-border bg-elevated px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+              <Button type="button" variant="outline" className="min-h-11" disabled={searchPending || pending} onClick={() => void search()}><Search className="h-4 w-4" aria-hidden="true" />{searchPending ? "در حال جست‌وجو" : "جست‌وجو"}</Button>
             </div>
             {searchMessage ? <p className="mt-2 text-[11px] leading-5 text-muted-foreground" role="status">{searchMessage}</p> : null}
             {opponents.length ? (
@@ -177,3 +201,4 @@ export function ChallengeCreateDialog({
     </Dialog>
   );
 }
+

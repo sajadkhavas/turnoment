@@ -92,3 +92,4 @@ export class MockGameCatalogRepository implements GameCatalogRepository {
     return getGameCatalogFixture();
   }
 }
+

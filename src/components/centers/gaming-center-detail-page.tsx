@@ -1,3 +1,6 @@
+import { publicTournamentDate, publicTournamentTime } from "@/lib/public-tournament-presentation";
+import { PublicTeamCard } from "@/components/tournament/public-team-card";
+import type { TeamCard } from "@/lib/public-teams";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
@@ -66,11 +69,11 @@ function TournamentMiniCard({ tournament }: { tournament: GamingCenterDetailTour
       <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted-foreground">
         <span className="inline-flex items-center gap-1.5">
           <CalendarDays className="h-4 w-4 text-primary" aria-hidden="true" />
-          {tournament.displayDate}
+          {publicTournamentDate(tournament.displayDate)}
         </span>
         <span className="inline-flex items-center gap-1.5 font-mono-num">
           <Clock3 className="h-4 w-4 text-primary" aria-hidden="true" />
-          {tournament.displayTime}
+          {publicTournamentTime(tournament.displayTime)}
         </span>
       </div>
       <div className="mt-5 flex flex-wrap gap-3">
@@ -94,7 +97,7 @@ function TournamentMiniCard({ tournament }: { tournament: GamingCenterDetailTour
   );
 }
 
-export function GamingCenterDetailPage({ center }: { center: GamingCenterDetailData }) {
+export function GamingCenterDetailPage({ center, team }: { center: GamingCenterDetailData; team?: TeamCard }) {
   const hasVisitInfo = Boolean(center.publicAddress || center.publicPhone || center.openingHours.length > 0);
 
   return (
@@ -172,6 +175,23 @@ export function GamingCenterDetailPage({ center }: { center: GamingCenterDetailD
               <h2 id="about-center-title" className="text-2xl font-black">درباره {center.name}</h2>
               <p className="mt-4 text-sm leading-8 text-muted-foreground">{center.description}</p>
             </section>
+
+            {center.galleryImages.length > 0 && (
+              <section className="rounded-3xl border border-border bg-card p-6 md:p-7" aria-labelledby="center-gallery-title">
+                <h2 id="center-gallery-title" className="text-xl font-black">تصاویر مرکز</h2>
+                <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {center.galleryImages.map((src, index) => (
+                    <a key={src} href={src} target="_blank" rel="noopener noreferrer"
+                      aria-label={`مشاهده تصویر ${formatNumber(index + 1)} از ${center.name} در اندازه کامل`}
+                      className="block overflow-hidden rounded-2xl border border-border bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                      <img src={src} alt={`نمای ${formatNumber(index + 1)} از ${center.name}`}
+                        width={800} height={600} loading="lazy" decoding="async"
+                        className="aspect-[4/3] w-full object-cover transition-transform duration-200 hover:scale-[1.02] motion-reduce:transform-none" />
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )}
 
             <section className="rounded-3xl border border-border bg-card p-6 md:p-7" aria-labelledby="equipment-title">
               <div className="flex items-center gap-2">
@@ -314,6 +334,10 @@ export function GamingCenterDetailPage({ center }: { center: GamingCenterDetailD
             </Link>
           </div>
         </section>
+      {team && <section className="container mx-auto px-4 pb-10">
+          <h2 className="mb-3 font-black">تیم گیم‌نت</h2>
+          <PublicTeamCard team={team} />
+        </section>}
       </main>
     </TournamentLayout>
   );
@@ -355,3 +379,4 @@ export function GamingCenterDetailErrorState({ onRetry }: { onRetry: () => void 
     </TournamentLayout>
   );
 }
+

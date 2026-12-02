@@ -15,7 +15,7 @@ export const Route = createFileRoute("/register")({
   loader: ({ deps }) => ({ redirectTo: deps.redirectTo }),
   head: () => ({
     meta: [
-      { title: "ساخت حساب بازیکن — ایران مهر افزار" },
+      { title: "ساخت حساب بازیکن — تورنو مچ" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

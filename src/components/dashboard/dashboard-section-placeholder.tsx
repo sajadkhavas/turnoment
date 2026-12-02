@@ -21,3 +21,4 @@ export function DashboardSectionPlaceholder({ title }: { title: string }) {
     </div>
   );
 }
+

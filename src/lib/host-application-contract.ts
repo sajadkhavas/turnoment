@@ -87,3 +87,4 @@ export class HostApplicationSubmissionError extends Error {
 export interface HostApplicationRepository {
   submit(input: HostApplicationInput): Promise<HostApplicationReceipt>;
 }
+

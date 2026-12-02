@@ -135,18 +135,18 @@ export function PwaInstallPrompt() {
 
                 <div className="flex items-start gap-3 pl-8">
                     <img
-                        src="/android-chrome-192x192.png"
-                        alt="Turnoment"
+                        src="/brand/tournomatch-app-v4-192.png"
+                        alt="تورنو مچ"
                         className="h-14 w-14 shrink-0 rounded-2xl"
                     />
 
                     <div>
                         <h2 className="text-base font-extrabold text-white">
-                            نصب اپلیکیشن Turnoment
+                            نصب اپلیکیشن تورنو مچ
                         </h2>
 
                         <p className="mt-1 text-sm leading-6 text-white/60">
-                            Turnoment را روی گوشی نصب کن و مثل یک اپلیکیشن
+                            تورنو مچ را روی گوشی نصب کن و مثل یک اپلیکیشن
                             مستقیم اجرا کن.
                         </p>
                     </div>

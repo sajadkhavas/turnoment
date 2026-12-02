@@ -175,3 +175,4 @@ export type PlayerAchievementsLoadResult = z.infer<typeof playerAchievementsLoad
 export interface PlayerAchievementsRepository {
   getAchievements(query: PlayerAchievementsQuery): Promise<PlayerAchievementsLoadResult>;
 }
+

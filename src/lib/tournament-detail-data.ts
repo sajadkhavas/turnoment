@@ -7,3 +7,4 @@ export const tournamentDetailRepository: TournamentDetailRepository =
   getDataAdapterMode() === "api"
     ? new ApiTournamentDetailRepository()
     : new FixtureTournamentDetailRepository();
+

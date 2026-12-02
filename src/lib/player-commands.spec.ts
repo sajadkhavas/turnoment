@@ -1,0 +1,46 @@
+import assert from "node:assert/strict";
+import { PlayerCommands, type AuthenticatedRequest } from "./player-commands";
+const team = "11111111-1111-4111-8111-111111111111";
+const player = "22222222-2222-4222-8222-222222222222";
+const invite = "33333333-3333-4333-8333-333333333333";
+const calls: [string, string | undefined, unknown][] = [];
+let reply: unknown = null;
+const request: AuthenticatedRequest = async (path, method, body) => {
+  calls.push([path, method, body]);
+  return reply;
+};
+const commands = new PlayerCommands(request);
+reply = { teamId: team, name: "Arena" };
+await commands.createTeam(" Arena ");
+assert.deepEqual(calls[0], ["teams/", "POST", { name: "Arena" }]);
+const before = calls.length;
+await assert.rejects(() => commands.invite("bad", player));
+await assert.rejects(() => commands.createTeam(" "));
+assert.equal(calls.length, before);
+reply = { inviteId: invite, state: "pending" };
+await commands.invite(team, player);
+assert.deepEqual(calls.at(-1), [`teams/${team}/invites/`, "POST", { playerId: player }]);
+reply = { inviteId: invite, state: "accepted" };
+await commands.respond(invite, "accept");
+reply = { inviteId: player, state: "accepted" };
+await assert.rejects(() => commands.respond(invite, "accept"));
+reply = { inviteId: invite, state: "declined" };
+await assert.rejects(() => commands.respond(invite, "accept"));
+reply = { teamId: team, captainId: player };
+await commands.transferCaptain(team, player);
+reply = { teamId: player, captainId: player };
+await assert.rejects(() => commands.transferCaptain(team, player));
+reply = null;
+await commands.leave(team);
+reply = { outcome: "completed", checkedAt: "2026-10-21T13:00:00Z" };
+assert.equal((await commands.checkIn(team)).outcome, "completed");
+reply = { outcome: "unavailable", reason: "not_open" };
+assert.equal((await commands.checkIn(team)).outcome, "unavailable");
+reply = { outcome: "completed", checkedAt: "invalid date" };
+await assert.rejects(() => commands.checkIn(team));
+const failing = new PlayerCommands(async () => {
+  throw new Error("network failed");
+});
+await assert.rejects(() => failing.checkIn(team), /network failed/);
+console.log("Team commands and tournament check-in validation/receipt checks passed.");
+

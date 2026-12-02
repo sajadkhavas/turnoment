@@ -152,3 +152,4 @@ export function topPlayersOfGame(gameName: string, count = 5): RankingEntry[] {
 export function winRate(e: RankingEntry): number {
   return e.played === 0 ? 0 : Math.round((e.wins / e.played) * 100);
 }
+

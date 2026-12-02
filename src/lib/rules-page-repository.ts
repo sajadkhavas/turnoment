@@ -18,3 +18,4 @@ export class VersionControlledRulesPageRepository implements RulesPageRepository
 }
 
 export const rulesPageRepository: RulesPageRepository = new VersionControlledRulesPageRepository();
+

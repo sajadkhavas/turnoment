@@ -7,3 +7,4 @@ export const playerRivalriesRepository: PlayerRivalriesRepository =
   getDataAdapterMode() === "api"
     ? new ApiPlayerRivalriesRepository()
     : new MockPlayerRivalriesRepository();
+

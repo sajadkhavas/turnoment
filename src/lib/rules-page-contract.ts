@@ -118,3 +118,4 @@ export type RuleItem = z.infer<typeof ruleItemSchema>;
 export function parseRulesPageDocument(input: unknown): RulesPageDocument {
   return rulesPageDocumentSchema.parse(input);
 }
+

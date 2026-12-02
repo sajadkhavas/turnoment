@@ -131,3 +131,4 @@ export class ApiPlayerNotificationsRepository implements PlayerNotificationsRepo
     return markAllNotificationsReadActionSchema.parse(payload);
   }
 }
+

@@ -11,29 +11,34 @@ import {
 import { gamingCenterDetailRepository } from "@/lib/gaming-center-detail-repository";
 import { TournamentLayout } from "@/components/tournament/tournament-layout";
 
+import { listPublicTeams } from "@/lib/public-teams";
+
 function centerTitle(name: string, city: string) {
-  return `${name} | گیم‌نت و مرکز گیمینگ در ${city} | Turnoment`;
+  return `${name} | گیم‌نت و مرکز گیمینگ در ${city} | تورنو مچ`;
 }
 
 function centerDescription(name: string, city: string, district: string) {
-  return `${name} در ${city}، ${district}؛ امکانات مرکز، وضعیت تأیید و مسابقات حضوری پیش‌رو را در Turnoment ببین.`;
+  return `${name} در ${city}، ${district}؛ امکانات مرکز، وضعیت تأیید و مسابقات حضوری پیش‌رو را در تورنو مچ ببین.`;
 }
 
 export const Route = createFileRoute("/centers/$id")({
   ssr: true,
-  loader: async ({ params }) => {
+  loader: async ({ params, abortController }) => {
     const publicId = parseGamingCenterPublicId(params.id);
     if (!publicId) throw notFound();
 
     const center = await gamingCenterDetailRepository.getByPublicId(publicId);
     if (!center) throw notFound();
-    return { center };
+    const team = await listPublicTeams({ center: publicId }, abortController.signal)
+      .then((data) => data.items[0])
+      .catch(() => undefined);
+    return { center, team };
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
       return {
         meta: [
-          { title: "مرکز گیمینگ پیدا نشد | Turnoment" },
+          { title: "مرکز گیمینگ پیدا نشد | تورنو مچ" },
           { name: "robots", content: "noindex,nofollow" },
         ],
       };
@@ -70,8 +75,8 @@ export const Route = createFileRoute("/centers/$id")({
 });
 
 function GamingCenterDetailRoute() {
-  const { center } = Route.useLoaderData();
-  return <GamingCenterDetailPage center={center} />;
+  const { center, team } = Route.useLoaderData();
+  return <GamingCenterDetailPage center={center} team={team} />;
 }
 
 function GamingCenterDetailRouteError() {

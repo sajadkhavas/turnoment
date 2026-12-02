@@ -126,3 +126,4 @@ export class ApiMatchDisputeRepository implements MatchDisputeRepository {
     throw new MatchDisputeHttpError(response.status);
   }
 }
+

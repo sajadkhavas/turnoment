@@ -3,8 +3,8 @@ import { HostLandingPage } from "@/components/host/host-acquisition-page";
 import { TournamentLayout } from "@/components/tournament/tournament-layout";
 import { hostApplicationRepository } from "@/lib/host-application-repository";
 
-const TITLE = "میزبانی مسابقات گیمینگ برای گیم‌نت | Turnoment";
-const DESCRIPTION = "برای میزبانی مسابقات حضوری گیمینگ در گیم‌نت خود در Turnoment درخواست بدهید؛ شرایط میزبانی، روند بررسی و مسیر ثبت‌نام بازیکنان را ببینید.";
+const TITLE = "میزبانی مسابقات گیمینگ برای گیم‌نت | تورنو مچ";
+const DESCRIPTION = "برای میزبانی مسابقات حضوری گیمینگ در گیم‌نت خود در تورنو مچ درخواست بدهید؛ شرایط میزبانی، روند بررسی و مسیر ثبت‌نام بازیکنان را ببینید.";
 
 export const Route = createFileRoute("/host")({
   ssr: true,
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/host")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Turnoment" },
+      { property: "og:site_name", content: "تورنو مچ" },
       { property: "og:url", content: "/host" },
       { name: "twitter:card", content: "summary" },
     ],

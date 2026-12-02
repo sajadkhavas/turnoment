@@ -142,3 +142,4 @@ export class MockPlayerRankingRepository implements PlayerRankingRepository {
     return getPlayerRankingFixture(query);
   }
 }
+

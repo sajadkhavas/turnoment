@@ -81,6 +81,7 @@ function ChallengeHubRoute() {
   const [pendingKey, setPendingKey] = useState<string | null>(null);
   const [mutationMessage, setMutationMessage] = useState<{ tone: "success" | "error"; text: string } | null>(null);
   const idempotencyKeys = useRef(new Map<string, string>());
+  const mutationBusy = useRef(false);
 
   const getIdempotencyKey = (fingerprint: string) => {
     const existing = idempotencyKeys.current.get(fingerprint);
@@ -105,7 +106,8 @@ function ChallengeHubRoute() {
   };
 
   const handleCreate = async (draft: CreateDraft): Promise<ChallengeMutationAction | null> => {
-    if (pendingKey) return null;
+    if (mutationBusy.current || pendingKey) return null;
+    mutationBusy.current = true;
     const fingerprint = `create:${JSON.stringify(draft)}`;
     const idempotencyKey = getIdempotencyKey(fingerprint);
     setPendingKey("create");
@@ -131,12 +133,14 @@ function ChallengeHubRoute() {
       setMutationMessage({ tone: "error", text: "ارسال دعوت چالش انجام نشد. دوباره تلاش کن." });
       return null;
     } finally {
+      mutationBusy.current = false;
       setPendingKey(null);
     }
   };
 
   const handleCommand = async (item: ChallengeItem, command: ChallengeCommand) => {
-    if (pendingKey) return;
+    if (mutationBusy.current || pendingKey) return;
+    mutationBusy.current = true;
     const fingerprint = `${item.challengeId}:${item.revision}:${command}`;
     const idempotencyKey = getIdempotencyKey(fingerprint);
     setPendingKey(`${item.challengeId}:${command}`);
@@ -175,6 +179,7 @@ function ChallengeHubRoute() {
     } catch {
       setMutationMessage({ tone: "error", text: "ثبت تغییرات چالش انجام نشد. دوباره تلاش کن." });
     } finally {
+      mutationBusy.current = false;
       setPendingKey(null);
     }
   };

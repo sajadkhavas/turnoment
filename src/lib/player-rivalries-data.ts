@@ -166,3 +166,4 @@ export class MockPlayerRivalriesRepository implements PlayerRivalriesRepository 
     });
   }
 }
+

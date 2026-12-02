@@ -263,3 +263,4 @@ export type TournamentDiscoveryPageData = z.infer<typeof tournamentDiscoveryPage
 export interface TournamentDiscoveryRepository {
   getDiscovery(query: TournamentDiscoveryQuery): Promise<TournamentDiscoveryPageData>;
 }
+

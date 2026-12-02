@@ -14,6 +14,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
+import { PageHeader, SectionCard } from "./dashboard-states";
 import type {
   OptionalNotificationPreferences,
   PlayerSettings,
@@ -68,15 +69,21 @@ function PreferenceRow({
   const descriptionId = `${controlId}-description`;
 
   return (
-    <div className="flex items-start gap-3 border-b border-border/70 py-4 last:border-b-0 sm:gap-4">
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">
-        <Icon className="h-5 w-5" />
+    <div className="flex items-start gap-2.5 border-b border-border/70 py-2.5 last:border-b-0">
+      <span
+        className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"
+        aria-hidden="true"
+      >
+        <Icon className="size-4" />
       </span>
       <div className="min-w-0 flex-1">
-        <label htmlFor={controlId} className="cursor-pointer text-sm font-black sm:text-base">
+        <label htmlFor={controlId} className="cursor-pointer text-xs font-black sm:text-sm">
           {item.title}
         </label>
-        <p id={descriptionId} className="mt-1 max-w-2xl text-xs leading-6 text-muted-foreground sm:text-sm sm:leading-7">
+        <p
+          id={descriptionId}
+          className="mt-0.5 line-clamp-2 text-[11px] leading-5 text-muted-foreground"
+        >
           {item.description}
         </p>
       </div>
@@ -88,7 +95,7 @@ function PreferenceRow({
         onCheckedChange={onCheckedChange}
         aria-describedby={descriptionId}
         aria-label={item.title}
-        className="mt-1 h-6 w-11 data-[state=checked]:bg-primary [&>span]:h-5 [&>span]:w-5 data-[state=checked]:[&>span]:translate-x-5"
+        className="h-6 w-11 shrink-0 data-[state=checked]:bg-primary [&>span]:h-5 [&>span]:w-5 data-[state=checked]:[&>span]:translate-x-5"
       />
     </div>
   );
@@ -104,18 +111,23 @@ function RequiredNoticeRow({
   icon: LucideIcon;
 }) {
   return (
-    <div className="flex items-start gap-3 border-b border-border/70 py-4 last:border-b-0 sm:gap-4">
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-success/10 text-success" aria-hidden="true">
-        <Icon className="h-5 w-5" />
+    <div className="flex items-start gap-2.5 border-b border-border/70 py-2.5 last:border-b-0">
+      <span
+        className="grid size-8 shrink-0 place-items-center rounded-lg bg-success/10 text-success"
+        aria-hidden="true"
+      >
+        <Icon className="size-4" />
       </span>
       <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <h3 className="text-sm font-black sm:text-base">{title}</h3>
-          <span className="inline-flex items-center gap-1 rounded-full border border-success/25 bg-success/10 px-2 py-1 text-[10px] font-black text-success">
-            <CheckCircle2 className="h-3 w-3" aria-hidden="true" /> همیشه فعال
+        <div className="flex flex-wrap items-center gap-1.5">
+          <h3 className="text-xs font-black sm:text-sm">{title}</h3>
+          <span className="inline-flex items-center gap-1 rounded-full border border-success/25 bg-success/10 px-1.5 py-0.5 text-[10px] font-black text-success">
+            <CheckCircle2 className="size-3" aria-hidden="true" /> همیشه فعال
           </span>
         </div>
-        <p className="mt-1 max-w-2xl text-xs leading-6 text-muted-foreground sm:text-sm sm:leading-7">{description}</p>
+        <p className="mt-0.5 line-clamp-2 text-[11px] leading-5 text-muted-foreground">
+          {description}
+        </p>
       </div>
     </div>
   );
@@ -142,7 +154,10 @@ export function PlayerSettingsPage({
     setDraft({ ...settings.optional });
   }, [settings]);
 
-  const dirty = useMemo(() => !samePreferences(draft, settings.optional), [draft, settings.optional]);
+  const dirty = useMemo(
+    () => !samePreferences(draft, settings.optional),
+    [draft, settings.optional],
+  );
 
   const setPreference = (key: OptionalPreferenceKey, checked: boolean) => {
     setDraft((current) => ({ ...current, [key]: checked }));
@@ -157,31 +172,25 @@ export function PlayerSettingsPage({
   };
 
   return (
-    <div className="space-y-5 sm:space-y-6">
-      <header className="rounded-2xl border border-border bg-card p-5 sm:p-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <p className="text-xs font-bold text-primary">داشبورد بازیکن</p>
-            <h1 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">تنظیمات اعلان‌ها</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-7 text-muted-foreground">
-              مشخص کن برای رویدادهای اختیاری مسابقه‌ها چه اعلان‌هایی دریافت کنی؛ پیام‌های ضروری حساب و سامانه همیشه فعال می‌مانند.
-            </p>
-          </div>
+    <div className="space-y-4">
+      <PageHeader
+        title="تنظیمات اعلان‌ها"
+        action={
           <Link
             to="/dashboard/notifications"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-border bg-elevated px-4 text-xs font-bold transition-colors hover:border-primary/45 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-elevated px-3 text-[11px] font-bold transition-colors hover:border-primary/45 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            <BellRing className="h-4 w-4" aria-hidden="true" />
+            <BellRing className="size-3.5" aria-hidden="true" />
             صندوق اعلان‌ها
           </Link>
-        </div>
-      </header>
+        }
+      />
 
       {mutationMessage ? (
         <div
           role={mutationMessage.tone === "error" ? "alert" : "status"}
           aria-live={mutationMessage.tone === "error" ? "assertive" : "polite"}
-          className={`rounded-xl border p-3 text-xs font-bold leading-6 sm:text-sm ${
+          className={`rounded-lg border px-3 py-2 text-[11px] font-bold leading-5 ${
             mutationMessage.tone === "success"
               ? "border-success/35 bg-success/10 text-success"
               : "border-destructive/35 bg-destructive/10 text-destructive"
@@ -191,91 +200,62 @@ export function PlayerSettingsPage({
         </div>
       ) : null}
 
-      <form onSubmit={submit} className="space-y-5 sm:space-y-6" aria-label="تنظیمات اعلان‌های بازیکن">
-        <section className="rounded-2xl border border-border bg-card p-5 sm:p-6" aria-labelledby="optional-notices-title">
-          <div className="flex items-start gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">
-              <BellRing className="h-5 w-5" />
-            </span>
-            <div>
-              <h2 id="optional-notices-title" className="text-base font-black sm:text-lg">اعلان‌های رقابتی اختیاری</h2>
-              <p className="mt-1 max-w-2xl text-xs leading-6 text-muted-foreground sm:text-sm sm:leading-7">
-                هر موضوع را مستقل روشن یا خاموش کن. این انتخاب فقط روی اعلان‌های اختیاری آینده اثر دارد و اعلان‌های قبلی صندوق را پاک نمی‌کند.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-3">
-            {optionalRows.map((item) => (
-              <PreferenceRow
-                key={item.key}
-                item={item}
-                checked={draft[item.key]}
-                disabled={saving}
-                onCheckedChange={(checked) => setPreference(item.key, checked)}
-              />
-            ))}
-          </div>
-        </section>
-
-        <section className="rounded-2xl border border-border bg-card p-5 sm:p-6" aria-labelledby="required-notices-title">
-          <div className="flex items-start gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-success/10 text-success" aria-hidden="true">
-              <ShieldCheck className="h-5 w-5" />
-            </span>
-            <div>
-              <h2 id="required-notices-title" className="text-base font-black sm:text-lg">اعلان‌های ضروری</h2>
-              <p className="mt-1 max-w-2xl text-xs leading-6 text-muted-foreground sm:text-sm sm:leading-7">
-                پیام‌های مرتبط با امنیت حساب و اطلاع‌رسانی‌های ضروری سامانه برای حفاظت از حساب و شفافیت عملیات خاموش نمی‌شوند.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-3">
-            <RequiredNoticeRow
-              title="حساب و امنیت"
-              description="هشدارهای ورود، امنیت حساب و تغییرات مهم هویتی که باید به خود بازیکن برسند."
-              icon={LockKeyhole}
+      <form onSubmit={submit} className="space-y-4" aria-label="تنظیمات اعلان‌های بازیکن">
+        <SectionCard title="اعلان‌های رقابتی اختیاری">
+          <p className="mb-1 text-[11px] leading-5 text-muted-foreground">
+            هر موضوع را مستقل روشن یا خاموش کن؛ فقط روی اعلان‌های اختیاری آینده اثر دارد.
+          </p>
+          {optionalRows.map((item) => (
+            <PreferenceRow
+              key={item.key}
+              item={item}
+              checked={draft[item.key]}
+              disabled={saving}
+              onCheckedChange={(checked) => setPreference(item.key, checked)}
             />
-            <RequiredNoticeRow
-              title="پیام‌های ضروری سامانه"
-              description="اطلاع‌رسانی‌های ضروری عملیاتی یا سیاستی که برای استفاده امن و درست از پلتفرم لازم‌اند."
-              icon={ShieldCheck}
-            />
-          </div>
-        </section>
+          ))}
+        </SectionCard>
 
-        <section className="rounded-2xl border border-border bg-card p-5 sm:p-6" aria-labelledby="save-settings-title">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 id="save-settings-title" className="text-sm font-black">ثبت انتخاب‌ها</h2>
-              <p className="mt-1 text-xs leading-6 text-muted-foreground" aria-live="polite">
-                {dirty
-                  ? "تغییر ذخیره‌نشده داری. پس از بررسی، انتخاب‌ها را ذخیره کن."
-                  : "انتخاب‌های نمایش‌داده‌شده با آخرین نسخه ثبت‌شده هماهنگ‌اند."}
-              </p>
-            </div>
-            <div className="flex flex-col-reverse gap-2 sm:flex-row">
-              <button
-                type="button"
-                onClick={resetDraft}
-                disabled={!dirty || saving}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-elevated px-4 text-sm font-bold text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-45"
-              >
-                <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                بازگردانی
-              </button>
-              <button
-                type="submit"
-                disabled={!dirty || saving}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <Save className="h-4 w-4" aria-hidden="true" />
-                {saving ? "در حال ذخیره..." : "ذخیره تنظیمات"}
-              </button>
-            </div>
+        <SectionCard title="اعلان‌های ضروری">
+          <p className="mb-1 text-[11px] leading-5 text-muted-foreground">
+            پیام‌های امنیت حساب و اطلاع‌رسانی‌های ضروری سامانه خاموش نمی‌شوند.
+          </p>
+          <RequiredNoticeRow
+            title="حساب و امنیت"
+            description="هشدارهای ورود، امنیت حساب و تغییرات مهم هویتی که باید به خود بازیکن برسند."
+            icon={LockKeyhole}
+          />
+          <RequiredNoticeRow
+            title="پیام‌های ضروری سامانه"
+            description="اطلاع‌رسانی‌های ضروری عملیاتی یا سیاستی که برای استفاده امن و درست از پلتفرم لازم‌اند."
+            icon={ShieldCheck}
+          />
+        </SectionCard>
+
+        <div className="tile flex flex-wrap items-center justify-between gap-2 p-3">
+          <p className="min-w-0 text-[11px] text-muted-foreground" aria-live="polite">
+            {dirty ? "تغییر ذخیره‌نشده داری." : "انتخاب‌ها با آخرین نسخه ثبت‌شده هماهنگ‌اند."}
+          </p>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={resetDraft}
+              disabled={!dirty || saving}
+              className="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-border bg-elevated px-3 text-[11px] font-bold text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              <RotateCcw className="size-3" aria-hidden="true" />
+              بازگردانی
+            </button>
+            <button
+              type="submit"
+              disabled={!dirty || saving}
+              className="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg bg-primary px-3.5 text-[11px] font-bold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <Save className="size-3" aria-hidden="true" />
+              {saving ? "در حال ذخیره..." : "ذخیره"}
+            </button>
           </div>
-        </section>
+        </div>
       </form>
     </div>
   );
@@ -287,7 +267,12 @@ function SkeletonBar({ className = "" }: { className?: string }) {
 
 export function PlayerSettingsSkeleton() {
   return (
-    <div className="space-y-5" aria-busy="true" aria-live="polite" aria-label="در حال بارگذاری تنظیمات">
+    <div
+      className="space-y-5"
+      aria-busy="true"
+      aria-live="polite"
+      aria-label="در حال بارگذاری تنظیمات"
+    >
       <SkeletonBar className="h-36 w-full" />
       <SkeletonBar className="h-72 w-full" />
       <SkeletonBar className="h-56 w-full" />
@@ -298,7 +283,10 @@ export function PlayerSettingsSkeleton() {
 
 export function PlayerSettingsErrorState() {
   return (
-    <div className="grid place-items-center rounded-2xl border border-border bg-card p-8 text-center sm:p-10" role="alert">
+    <div
+      className="grid place-items-center rounded-2xl border border-border bg-card p-8 text-center sm:p-10"
+      role="alert"
+    >
       <AlertTriangle className="h-8 w-8 text-warning" aria-hidden="true" />
       <h1 className="mt-4 text-base font-black">تنظیمات بارگذاری نشد</h1>
       <p className="mt-2 max-w-md text-sm leading-7 text-muted-foreground">
@@ -314,3 +302,4 @@ export function PlayerSettingsErrorState() {
     </div>
   );
 }
+

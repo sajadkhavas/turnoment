@@ -1,13 +1,38 @@
+import { BrandLogo } from "@/components/brand-logo";
 import { Link } from "@tanstack/react-router";
-import {
-  ChevronDown,
-  Gamepad2,
-  MapPin,
-  ShieldCheck,
-  Sparkles,
-  Trophy,
-} from "lucide-react";
+import { ChevronDown, Gamepad2, MapPin, ShieldCheck, Trophy } from "lucide-react";
 import { useState } from "react";
+
+const enamadQuery = "id=8549026&Code=0sIBqBL99GKg7V71pDnMUenJyYFc1xOQ";
+
+function EnamadSeal() {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <a
+      href={`https://trustseal.enamad.ir/?${enamadQuery}`}
+      target="_blank"
+      rel="noopener"
+      referrerPolicy="origin"
+      className="mt-5 inline-flex h-24 w-24 items-center justify-center rounded-xl bg-white p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+    >
+      {failed ? (
+        <span className="text-center text-xs font-bold leading-5 text-slate-800">
+          استعلام اینماد ↗
+        </span>
+      ) : (
+        <img
+          src="/brand/enamad-seal.webp?v=2"
+          alt="استعلام نماد اعتماد الکترونیکی تورنو مچ"
+          width={80}
+          height={80}
+          onError={() => setFailed(true)}
+          className="object-contain"
+        />
+      )}
+    </a>
+  );
+}
 
 const cols = [
   {
@@ -52,10 +77,7 @@ export function TournamentFooter() {
   return (
     <footer className="relative mt-20 overflow-hidden border-t border-white/10 bg-background">
       {/* Background decoration */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-      >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute -right-32 top-0 h-80 w-80 rounded-full bg-primary/10 blur-[110px]" />
         <div className="absolute -left-32 bottom-0 h-72 w-72 rounded-full bg-secondary/10 blur-[110px]" />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
@@ -68,20 +90,18 @@ export function TournamentFooter() {
           <div>
             <Link
               to="/"
-              aria-label="Turnoment — خانه"
+              aria-label="تورنو مچ — خانه"
               className="inline-flex rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              <img
-                src="/brand/turnoment-logo.png"
-                alt="Turnoment"
-                className="h-12 w-auto object-contain sm:h-14"
-              />
+              <BrandLogo />
             </Link>
 
             <p className="mt-5 max-w-md text-sm leading-7 text-muted-foreground">
-              مسیر پیدا کردن مسابقات حضوری گیمینگ، بررسی مراکز میزبان،
-              دنبال کردن رقابت‌ها و ساخت مسیر حرفه‌ای بازیکنان.
+              مسیر پیدا کردن مسابقات حضوری گیمینگ، بررسی مراکز میزبان، دنبال کردن رقابت‌ها و ساخت
+              مسیر حرفه‌ای بازیکنان.
             </p>
+
+            <EnamadSeal />
 
             <div className="mt-6 flex flex-wrap gap-2">
               <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-muted-foreground">
@@ -113,9 +133,7 @@ export function TournamentFooter() {
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
 
-                    <h2 className="text-sm font-black text-foreground">
-                      {column.title}
-                    </h2>
+                    <h2 className="text-sm font-black text-foreground">{column.title}</h2>
                   </div>
 
                   <ul className="space-y-1.5">
@@ -160,23 +178,21 @@ export function TournamentFooter() {
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
 
-                    <span className="flex-1 text-sm font-bold text-foreground">
-                      {column.title}
-                    </span>
+                    <span className="flex-1 text-sm font-bold text-foreground">{column.title}</span>
 
                     <ChevronDown
                       aria-hidden="true"
-                      className={`h-4 w-4 text-muted-foreground transition-transform duration-300 ${isOpen ? "rotate-180 text-primary" : ""
-                        }`}
+                      className={`h-4 w-4 text-muted-foreground transition-transform duration-300 ${
+                        isOpen ? "rotate-180 text-primary" : ""
+                      }`}
                     />
                   </button>
 
                   <div
                     id={panelId}
-                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen
-                        ? "grid-rows-[1fr] opacity-100"
-                        : "grid-rows-[0fr] opacity-0"
-                      }`}
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                      isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                    }`}
                   >
                     <div className="overflow-hidden">
                       <ul className="space-y-1 border-t border-white/5 px-4 py-3">
@@ -204,7 +220,10 @@ export function TournamentFooter() {
       <div className="relative border-t border-white/10 bg-black/20">
         <div className="container mx-auto flex flex-col gap-5 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="text-center text-xs leading-6 text-muted-foreground sm:text-right">
-            © ۲۰۲۶ Turnoment — تمامی حقوق محفوظ است.
+            © ۲۰۲۶ تورنو مچ — تمامی حقوق محفوظ است.
+            <p className="mt-1">
+              طراحی شده توسط مجموعه <span className="font-bold text-foreground">Shinethree</span>
+            </p>
           </div>
 
           <div className="flex flex-col items-center gap-3 sm:flex-row sm:gap-5">
@@ -223,27 +242,10 @@ export function TournamentFooter() {
                 میزبانی مسابقه
               </Link>
             </div>
-
-            <div
-              className="hidden h-4 w-px bg-white/10 sm:block"
-              aria-hidden="true"
-            />
-
-            <div className="group inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-              <Sparkles
-                className="h-3.5 w-3.5 text-primary transition-transform duration-300 group-hover:rotate-12"
-                aria-hidden="true"
-              />
-
-              <span>طراحی شده توسط مجموعه</span>
-
-              <span className="font-bold tracking-wide text-foreground transition-colors group-hover:text-primary">
-                Shinethree
-              </span>
-            </div>
           </div>
         </div>
       </div>
     </footer>
   );
 }
+

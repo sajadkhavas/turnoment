@@ -15,7 +15,7 @@ export const Route = createFileRoute("/login")({
   loader: ({ deps }) => ({ redirectTo: deps.redirectTo }),
   head: () => ({
     meta: [
-      { title: "ورود بازیکن — ایران مهر افزار" },
+      { title: "ورود بازیکن — تورنو مچ" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

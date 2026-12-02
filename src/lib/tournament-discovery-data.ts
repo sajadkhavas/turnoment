@@ -333,3 +333,4 @@ export class MockTournamentDiscoveryRepository implements TournamentDiscoveryRep
     return getTournamentDiscoveryFixture(query);
   }
 }
+

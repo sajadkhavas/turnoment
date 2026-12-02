@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
 import {
   PlayerRankingErrorState,
   PlayerRankingPage,
@@ -15,14 +15,21 @@ import {
 } from "@/lib/player-ranking-contract";
 import { playerRankingRepository } from "@/lib/player-ranking-repository";
 
-const TITLE = "رتبه‌بندی بازیکنان مسابقات | Turnoment";
-const DESCRIPTION = "جدول رتبه‌بندی بازیکنان Turnoment را بر اساس بازی، نوع امتیاز، فصل و محدوده ببین و جایگاه، امتیاز و روند رقابتی هر بازیکن را مقایسه کن.";
+const TITLE = "رتبه‌بندی بازیکنان مسابقات | تورنو مچ";
+const DESCRIPTION = "جدول رتبه‌بندی بازیکنان تورنو مچ را بر اساس بازی، نوع امتیاز، فصل و محدوده ببین و جایگاه، امتیاز و روند رقابتی هر بازیکن را مقایسه کن.";
 
 export const Route = createFileRoute("/ranking")({
   ssr: true,
   validateSearch: normalizePlayerRankingSearch,
   loaderDeps: ({ search }) => buildPlayerRankingQuery(search),
-  loader: ({ deps }) => playerRankingRepository.getRanking(deps),
+  loader: async ({ deps }) => {
+    try {
+      return await playerRankingRepository.getRanking(deps);
+    } catch {
+      // The public player search is independent of the standings.
+      return null;
+    }
+  },
   head: ({ match }) => {
     const faceted = hasPlayerRankingFacets(match.search as PlayerRankingSearch);
     return {
@@ -46,6 +53,8 @@ export const Route = createFileRoute("/ranking")({
 function RankingRoute() {
   const data = Route.useLoaderData();
   const navigate = useNavigate({ from: Route.fullPath });
+  const router = useRouter();
+  if (!data) return <PlayerRankingErrorState onRetry={() => void router.invalidate()} />;
 
   const changeFilters = (patch: Partial<Pick<PlayerRankingQuery, "game" | "season" | "region" | "type">>) => {
     void navigate({

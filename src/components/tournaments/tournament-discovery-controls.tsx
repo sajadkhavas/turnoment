@@ -233,3 +233,4 @@ export function ResultsToolbar({ query, filters, count, onUpdate, onReset }: Con
     </div>
   );
 }
+

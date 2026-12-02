@@ -13,7 +13,7 @@ import {
 } from "@/lib/gaming-center-discovery-contract";
 import { gamingCenterDiscoveryRepository } from "@/lib/gaming-center-discovery-repository";
 
-const TITLE = "گیم‌نت‌ها و مراکز گیمینگ میزبان مسابقات | Turnoment";
+const TITLE = "گیم‌نت‌ها و مراکز گیمینگ میزبان مسابقات | تورنو مچ";
 const DESCRIPTION = "گیم‌نت‌ها و مراکز گیمینگ میزبان مسابقات را بر اساس شهر پیدا کن، امکانات و وضعیت تأیید هر مرکز را ببین و مسیر مسابقات حضوری را دنبال کن.";
 
 export const Route = createFileRoute("/centers/")({

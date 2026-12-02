@@ -20,7 +20,7 @@ const profiles: PublicPlayerProfileData[] = [
     gamerTag: "SajjadX",
     avatarUrl: null,
     city: { cityId: "karaj", slug: "karaj", name: "کرج" },
-    publicBio: "بازیکن رقابتی EA FC در Turnoment و شرکت‌کننده مسابقات حضوری.",
+    publicBio: "بازیکن رقابتی EA FC در تورنو مچ و شرکت‌کننده مسابقات حضوری.",
     competitiveSnapshots: [
       {
         snapshotId: "snapshot-sajjadx-eafc-tournament-current",
@@ -68,7 +68,7 @@ const profiles: PublicPlayerProfileData[] = [
       },
       {
         resultId: "result-sajjadx-001",
-        tournament: { tournamentId: "tournament-summer-final", name: "فینال تابستان Turnoment" },
+        tournament: { tournamentId: "tournament-summer-final", name: "فینال تابستان تورنو مچ" },
         game: eaFc26,
         outcome: "loss",
         opponentGamerTag: "RezaGG",
@@ -133,3 +133,4 @@ export class MockPublicPlayerProfileRepository implements PublicPlayerProfileRep
     return getPublicPlayerProfileFixture(username);
   }
 }
+

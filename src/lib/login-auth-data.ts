@@ -66,3 +66,4 @@ export class MockLoginAuthRepository implements LoginAuthRepository {
     return verifyOtpActionSchema.parse({ outcome: "authenticated", player: mockPlayer });
   }
 }
+

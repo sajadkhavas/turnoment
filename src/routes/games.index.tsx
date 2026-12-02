@@ -6,8 +6,8 @@ import {
 } from "@/components/games/game-catalog-page";
 import { gameCatalogRepository } from "@/lib/game-catalog-repository";
 
-const TITLE = "بازی‌های مسابقات گیمینگ حضوری | Turnoment";
-const DESCRIPTION = "فهرست بازی‌های رقابتی Turnoment را ببین و برای هر بازی، مسابقات حضوری، فرمت‌های رقابت و مسیرهای مرتبط را بررسی کن.";
+const TITLE = "بازی‌های مسابقات گیمینگ حضوری | تورنو مچ";
+const DESCRIPTION = "فهرست بازی‌های رقابتی تورنو مچ را ببین و برای هر بازی، مسابقات حضوری، فرمت‌های رقابت و مسیرهای مرتبط را بررسی کن.";
 
 export const Route = createFileRoute("/games/")({
   ssr: true,

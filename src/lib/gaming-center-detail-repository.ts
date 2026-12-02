@@ -10,3 +10,4 @@ export function selectGamingCenterDetailRepository(): GamingCenterDetailReposito
 }
 
 export const gamingCenterDetailRepository = selectGamingCenterDetailRepository();
+

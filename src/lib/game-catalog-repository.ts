@@ -10,3 +10,4 @@ export function selectGameCatalogRepository(): GameCatalogRepository {
 }
 
 export const gameCatalogRepository = selectGameCatalogRepository();
+

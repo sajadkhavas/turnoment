@@ -40,7 +40,7 @@ export function sanitizeLoginRedirect(value: unknown) {
 
   try {
     const url = new URL(candidate, "https://turnoment.invalid");
-    if (url.origin !== "https://turnoment.invalid") return fallback;
+    if (url.origin !== "https://turnoment.invalid" || url.pathname.startsWith("//")) return fallback;
     if (url.pathname === "/login") return fallback;
     return `${url.pathname}${url.search}${url.hash}`;
   } catch {
@@ -49,6 +49,7 @@ export function sanitizeLoginRedirect(value: unknown) {
 }
 
 export const playerProfileSchema = z.object({
+  public_username: z.string().nullish(),
   gamer_tag: z.string().nullable(),
   display_name: z.string(),
   city: z.string(),
@@ -75,6 +76,12 @@ export const loginSessionSchema = z.discriminatedUnion("state", [
 ]);
 
 export type LoginSession = z.infer<typeof loginSessionSchema>;
+
+export function playerLoginDestination(player: AuthenticatedPlayer, redirectTo: string) {
+  const destination = sanitizeLoginRedirect(redirectTo);
+  if (player.profile.gamer_tag?.trim()) return destination;
+  return `/dashboard/profile?${new URLSearchParams({ setup: "1", next: destination })}`;
+}
 
 export const otpChallengeSchema = z.object({
   challengeId: z.string().uuid(),
@@ -117,3 +124,4 @@ export interface LoginAuthRepository {
   requestOtp(phone: string): Promise<RequestOtpAction>;
   verifyOtp(command: VerifyOtpCommand): Promise<VerifyOtpAction>;
 }
+

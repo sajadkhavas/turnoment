@@ -17,3 +17,4 @@ export interface TournamentDetailRepository {
     request: RegistrationRequest,
   ): Promise<RegistrationActionResult>;
 }
+

@@ -7,3 +7,4 @@ export const loginAuthRepository: LoginAuthRepository =
   getDataAdapterMode() === "api"
     ? new ApiLoginAuthRepository()
     : new MockLoginAuthRepository();
+

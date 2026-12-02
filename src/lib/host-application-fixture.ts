@@ -13,3 +13,4 @@ export class MockHostApplicationRepository implements HostApplicationRepository 
     return FIXTURE_RECEIPT;
   }
 }
+

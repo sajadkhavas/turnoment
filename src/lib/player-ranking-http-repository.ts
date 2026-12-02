@@ -35,3 +35,4 @@ export class ApiPlayerRankingRepository implements PlayerRankingRepository {
     return playerRankingPageSchema.parse(await response.json());
   }
 }
+

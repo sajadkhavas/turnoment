@@ -39,7 +39,7 @@ for (const requiredPolicyText of [
 ]) {
   assert(publicText.includes(requiredPolicyText), `Approved F24-R1 policy text must be public: ${requiredPolicyText}`);
 }
-assert(publicText.includes("حقوق قانونی مستقلی"), "Refund copy must not imply that Turnoment policy exhausts independent legal rights.");
+assert(publicText.includes("حقوق قانونی مستقلی"), "Refund copy must not imply that تورنو مچ policy exhausts independent legal rights.");
 
 const firstSection = RULES_PAGE_CONTENT.sections[0];
 assert(firstSection, "Rules fixture requires at least one section.");
@@ -92,3 +92,4 @@ const repositoryDocument = await rulesPageRepository.getPublishedRules();
 assert(repositoryDocument.heading === RULES_PAGE_CONTENT.heading, "Production rules repository must return the validated reviewed document.");
 
 console.log("F24-R1 rules page contract checks passed.");
+

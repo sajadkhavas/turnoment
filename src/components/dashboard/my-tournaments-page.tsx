@@ -1,3 +1,5 @@
+import { ArenaHero, ArenaPlacement } from "@/components/competitive/elite-arena-r103";
+import { TournamentCheckInAction } from "./tournament-check-in-action";
 import { Link } from "@tanstack/react-router";
 import {
   CalendarDays,
@@ -18,6 +20,14 @@ import type {
   TournamentRegistrationState,
 } from "@/lib/my-tournaments-data";
 import { formatNumber } from "@/lib/format";
+import {
+  CompactSelect,
+  EmptyState,
+  FilterChip,
+  PageHeader,
+  Pager,
+  StatStrip,
+} from "./dashboard-states";
 
 const stateFilters: { value: MyTournamentStateFilter; label: string }[] = [
   { value: "all", label: "همه" },
@@ -83,22 +93,6 @@ function formatStart(item: MyTournamentItem): string {
   }
 }
 
-function SummaryCard({ label, value, icon: Icon }: { label: string; value: number; icon: typeof Trophy }) {
-  return (
-    <div className="rounded-2xl border border-border bg-card p-4">
-      <div className="flex items-center justify-between gap-3">
-        <span className="text-xs font-bold text-muted-foreground">{label}</span>
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">
-          <Icon className="h-4 w-4" />
-        </span>
-      </div>
-      <p className="mt-3 font-mono-num text-2xl font-black" dir="ltr">
-        {formatNumber(value)}
-      </p>
-    </div>
-  );
-}
-
 function ParticipationLabel({ item }: { item: MyTournamentItem }) {
   if (item.participation.kind === "individual") {
     return <span>شرکت انفرادی</span>;
@@ -106,7 +100,12 @@ function ParticipationLabel({ item }: { item: MyTournamentItem }) {
 
   return (
     <span>
-      تیم <b dir="ltr">{item.participation.teamName}</b> · {item.participation.role === "captain" ? "کاپیتان" : "عضو تیم"}
+      تیم <b dir="ltr">{item.participation.teamName}</b> ·{" "}
+      {item.participation.role === "center_manager"
+        ? "مدیر مرکز"
+        : item.participation.role === "captain"
+          ? "کاپیتان"
+          : "عضو تیم"}
     </span>
   );
 }
@@ -115,100 +114,114 @@ function TournamentCard({ item }: { item: MyTournamentItem }) {
   const checkInIsCritical = item.checkInState === "open" || item.checkInState === "missed";
 
   return (
-    <li className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+    <li data-tm103-card="tournaments" className="tile p-3.5">
+      <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className={`rounded-full border px-2.5 py-1 text-[11px] font-black ${lifecycleClasses[item.lifecycleState]}`}>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span
+              className={`rounded-full border px-2 py-0.5 text-[10px] font-black ${lifecycleClasses[item.lifecycleState]}`}
+            >
               {lifecycleLabels[item.lifecycleState]}
             </span>
-            <span className="rounded-full border border-border bg-elevated px-2.5 py-1 text-[11px] font-bold text-muted-foreground">
+            <span className="rounded-full border border-border bg-elevated px-2 py-0.5 text-[10px] font-bold text-muted-foreground">
               {registrationLabels[item.registrationState]}
             </span>
           </div>
-          <h2 className="mt-3 break-words text-lg font-black leading-8">{item.title}</h2>
-          <p className="mt-1 text-sm font-bold text-secondary" dir="auto">
+          <h2 className="mt-1.5 truncate text-sm font-black sm:text-base">{item.title}</h2>
+          <p className="mt-0.5 truncate text-[11px] font-bold text-secondary" dir="auto">
             {item.game.name}
           </p>
         </div>
 
+        {item.nextAction === "check-in" ? <TournamentCheckInAction tournamentId={item.tournamentId} /> : (
         <Link
           to="/tournaments/$id"
           params={{ id: item.tournamentSlug }}
-          className={`inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl px-4 text-sm font-black transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-            item.nextAction === "check-in"
-              ? "bg-warning text-background hover:bg-warning/90"
-              : item.nextAction === "view-bracket"
+          className={`inline-flex h-8 shrink-0 items-center justify-center rounded-lg px-3 text-[11px] font-black transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+            item.nextAction === "view-bracket"
                 ? "bg-success text-background hover:bg-success/90"
                 : "bg-primary text-primary-foreground hover:bg-primary/90"
           }`}
         >
           {actionLabels[item.nextAction]}
         </Link>
-      </div>
-
-      <dl className="mt-5 grid gap-3 text-xs sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-xl border border-border bg-elevated/55 p-3">
-          <dt className="flex items-center gap-1.5 text-muted-foreground">
-            <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" /> زمان شروع
-          </dt>
-          <dd className="mt-1.5 font-bold leading-6">{formatStart(item)}</dd>
-        </div>
-        <div className="rounded-xl border border-border bg-elevated/55 p-3">
-          <dt className="flex items-center gap-1.5 text-muted-foreground">
-            <MapPin className="h-3.5 w-3.5" aria-hidden="true" /> محل برگزاری
-          </dt>
-          <dd className="mt-1.5 break-words font-bold leading-6">{item.venue.name} · {item.venue.city}</dd>
-        </div>
-        <div className="rounded-xl border border-border bg-elevated/55 p-3">
-          <dt className="flex items-center gap-1.5 text-muted-foreground">
-            <Swords className="h-3.5 w-3.5" aria-hidden="true" /> فرمت
-          </dt>
-          <dd className="mt-1.5 font-bold leading-6" dir="ltr">{item.formatLabel}</dd>
-        </div>
-        <div className="rounded-xl border border-border bg-elevated/55 p-3">
-          <dt className="flex items-center gap-1.5 text-muted-foreground">
-            <Users className="h-3.5 w-3.5" aria-hidden="true" /> نحوه حضور
-          </dt>
-          <dd className="mt-1.5 break-words font-bold leading-6"><ParticipationLabel item={item} /></dd>
-        </div>
-      </dl>
-
-      <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
-        {item.checkInState !== "not-required" && (
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-bold ${
-              checkInIsCritical
-                ? item.checkInState === "open"
-                  ? "border-warning/40 bg-warning/10 text-warning"
-                  : "border-destructive/40 bg-destructive/10 text-destructive"
-                : "border-border bg-elevated text-muted-foreground"
-            }`}
-          >
-            {item.checkInState === "completed" ? (
-              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-            ) : checkInIsCritical ? (
-              <CircleAlert className="h-3.5 w-3.5" aria-hidden="true" />
-            ) : null}
-            {checkInLabels[item.checkInState]}
-          </span>
-        )}
-
-        {item.result && (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-elevated px-3 py-1.5 font-bold text-muted-foreground">
-            <Trophy className="h-3.5 w-3.5 text-warning" aria-hidden="true" />
-            {item.result.placement !== null ? `رتبه ${formatNumber(item.result.placement)} · ` : ""}
-            {formatNumber(item.result.wins)} برد از {formatNumber(item.result.matchesPlayed)} بازی
-          </span>
         )}
       </div>
-    </li>
+
+      <ul className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
+        <li className="inline-flex items-center gap-1">
+          <CalendarDays className="size-3 shrink-0" aria-hidden="true" /> {formatStart(item)}
+        </li>
+        <li className="inline-flex min-w-0 items-center gap-1">
+          <MapPin className="size-3 shrink-0" aria-hidden="true" />
+          <span className="truncate">
+            {item.venue.name} · {item.venue.city}
+          </span>
+        </li>
+        <li className="inline-flex items-center gap-1">
+          <Swords className="size-3 shrink-0" aria-hidden="true" />{" "}
+          <span dir="ltr">{item.formatLabel}</span>
+        </li>
+        <li className="inline-flex items-center gap-1">
+          <Users className="size-3 shrink-0" aria-hidden="true" />{" "}
+          <ParticipationLabel item={item} />
+        </li>
+      </ul>
+
+      {(item.checkInState !== "not-required" || item.result) && (
+        <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px]">
+          {item.checkInState !== "not-required" && (
+            <span
+              className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-bold ${
+                checkInIsCritical
+                  ? item.checkInState === "open"
+                    ? "border-warning/40 bg-warning/10 text-warning"
+                    : "border-destructive/40 bg-destructive/10 text-destructive"
+                  : "border-border bg-elevated text-muted-foreground"
+              }`}
+            >
+              {item.checkInState === "completed" ? (
+                <CheckCircle2 className="size-3" aria-hidden="true" />
+              ) : checkInIsCritical ? (
+                <CircleAlert className="size-3" aria-hidden="true" />
+              ) : null}
+              {checkInLabels[item.checkInState]}
+            </span>
+          )}
+
+          {item.result && (
+            <span className="inline-flex items-center gap-1 rounded-full border border-border bg-elevated px-2 py-0.5 font-bold text-muted-foreground">
+              <Trophy className="size-3 text-warning" aria-hidden="true" />
+              {item.result.placement !== null
+                ? `رتبه ${formatNumber(item.result.placement)} · `
+                : ""}
+              {formatNumber(item.result.wins)} برد از {formatNumber(item.result.matchesPlayed)}
+            </span>
+          )}
+        </div>
+      )}
+    
+
+  {item.result && (
+    <ArenaPlacement
+      placement={item.result.placement}
+      wins={item.result.wins}
+      played={item.result.matchesPlayed}
+    />
+  )}
+
+</li>
   );
 }
 
 export function MyTournamentsSkeleton() {
   return (
-    <div className="space-y-6" aria-busy="true" aria-live="polite" aria-label="در حال بارگذاری مسابقات من">
+    <div
+      className="space-y-6"
+      aria-busy="true"
+      aria-live="polite"
+      aria-label="در حال بارگذاری مسابقات من"
+    >
       <div className="h-28 animate-pulse rounded-2xl bg-elevated" />
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         {Array.from({ length: 4 }).map((_, index) => (
@@ -225,7 +238,10 @@ export function MyTournamentsSkeleton() {
 
 export function MyTournamentsErrorState() {
   return (
-    <section className="grid place-items-center rounded-2xl border border-border bg-card p-8 text-center sm:p-10" role="alert">
+    <section
+      className="grid place-items-center rounded-2xl border border-border bg-card p-8 text-center sm:p-10"
+      role="alert"
+    >
       <CircleAlert className="h-9 w-9 text-warning" aria-hidden="true" />
       <h1 className="mt-4 text-xl font-black">مسابقاتت نمایش داده نشد</h1>
       <p className="mt-2 max-w-md text-sm leading-7 text-muted-foreground">
@@ -263,137 +279,117 @@ export function MyTournamentsPage({
   const hasAnyTournament = data.summary.total > 0;
 
   return (
-    <div className="space-y-6">
-      <header className="rounded-2xl border border-border bg-gradient-to-l from-primary/12 via-card to-card p-5 sm:p-6">
-        <p className="text-xs font-black text-primary">مرکز حضور در رقابت‌ها</p>
-        <h1 className="mt-2 text-2xl font-black sm:text-3xl">مسابقات من</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-7 text-muted-foreground">
-          مسابقاتی که در آن‌ها ثبت‌نام کرده‌ای، وضعیت حضور، Check-in و مسیر بعدی هر رقابت را از اینجا دنبال کن.
-        </p>
-      </header>
+    <div className="space-y-4">
+      <ArenaHero kind="my-tournaments">
+<PageHeader title="مسابقات من" />
+</ArenaHero>
 
-      <section aria-labelledby="my-tournaments-summary-heading">
-        <h2 id="my-tournaments-summary-heading" className="sr-only">خلاصه مسابقات من</h2>
-        <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-          <SummaryCard label="همه مسابقات" value={data.summary.total} icon={Trophy} />
-          <SummaryCard label="پیش رو" value={data.summary.upcoming} icon={CalendarDays} />
-          <SummaryCard label="در حال برگزاری" value={data.summary.live} icon={Swords} />
-          <SummaryCard label="پایان‌یافته" value={data.summary.completed} icon={CheckCircle2} />
-        </div>
-      </section>
+      <div data-tm103-statstrip="true">
+<StatStrip
+        items={[
+          { label: "همه مسابقات", value: formatNumber(data.summary.total), icon: Trophy },
+          {
+            label: "پیش رو",
+            value: formatNumber(data.summary.upcoming),
+            icon: CalendarDays,
+            tone: "bg-primary/10 text-primary",
+          },
+          {
+            label: "در حال برگزاری",
+            value: formatNumber(data.summary.live),
+            icon: Swords,
+            tone: "bg-success/10 text-success",
+          },
+          {
+            label: "پایان‌یافته",
+            value: formatNumber(data.summary.completed),
+            icon: CheckCircle2,
+            tone: "bg-elevated text-muted-foreground",
+          },
+        ]}
+      />
+</div>
 
-      <section className="rounded-2xl border border-border bg-card p-4 sm:p-5" aria-labelledby="my-tournaments-filters-heading">
-        <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
-          <div>
-            <h2 id="my-tournaments-filters-heading" className="text-sm font-black">فیلتر مسابقات</h2>
-            <div className="mt-3 flex flex-wrap gap-2" aria-label="فیلتر بر اساس وضعیت">
-              {stateFilters.map((filter) => (
-                <button
-                  key={filter.value}
-                  type="button"
-                  aria-pressed={state === filter.value}
-                  onClick={() => onStateChange(filter.value)}
-                  className={`min-h-10 rounded-full border px-4 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                    state === filter.value
-                      ? "border-primary/50 bg-primary/15 text-primary"
-                      : "border-border bg-elevated text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {filter.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <label className="block min-w-0 xl:w-64">
-            <span className="mb-2 block text-xs font-bold text-muted-foreground">بازی</span>
-            <select
+      <section className="tile p-3" aria-labelledby="my-tournaments-filters-heading">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2
+            id="my-tournaments-filters-heading"
+            className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground"
+          >
+            فیلتر
+          </h2>
+          <div className="w-40">
+            <CompactSelect
+              label="بازی"
               value={gameId ?? ""}
-              onChange={(event) => onGameChange(event.target.value || undefined)}
-              className="min-h-11 w-full rounded-xl border border-border bg-elevated px-3 text-sm font-bold outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30"
+              onChange={(value) => onGameChange(value || undefined)}
             >
               <option value="">همه بازی‌ها</option>
               {data.games.map((game) => (
-                <option key={game.gameId} value={game.gameId}>{game.name}</option>
+                <option key={game.gameId} value={game.gameId}>
+                  {game.name}
+                </option>
               ))}
-            </select>
-          </label>
+            </CompactSelect>
+          </div>
+        </div>
+        <div className="mt-2.5 flex flex-wrap gap-1.5" aria-label="فیلتر بر اساس وضعیت">
+          {stateFilters.map((filter) => (
+            <FilterChip
+              key={filter.value}
+              active={state === filter.value}
+              onClick={() => onStateChange(filter.value)}
+            >
+              {filter.label}
+            </FilterChip>
+          ))}
         </div>
       </section>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
-          {formatNumber(data.pagination.totalItems)} مسابقه در این فیلتر
-        </p>
+      <p className="px-1 text-[11px] text-muted-foreground" role="status" aria-live="polite">
+        {formatNumber(data.pagination.totalItems)} مسابقه در این فیلتر
         {filtered && (
           <button
             type="button"
             onClick={onResetFilters}
-            className="min-h-10 rounded-lg border border-border bg-card px-3 text-xs font-bold hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="ms-2 font-bold text-primary hover:underline"
           >
             پاک کردن فیلترها
           </button>
         )}
-      </div>
+      </p>
 
       {data.items.length > 0 ? (
-        <ul className="space-y-4" aria-label="فهرست مسابقات من">
-          {data.items.map((item) => <TournamentCard key={item.tournamentId} item={item} />)}
+        <ul className="space-y-2.5" aria-label="فهرست مسابقات من">
+          {data.items.map((item) => (
+            <TournamentCard key={item.tournamentId} item={item} />
+          ))}
         </ul>
+      ) : hasAnyTournament ? (
+        <EmptyState text="با این فیلتر مسابقه‌ای نداری" />
       ) : (
-        <section className="rounded-2xl border border-dashed border-border bg-card p-8 text-center sm:p-10">
-          <Trophy className="mx-auto h-9 w-9 text-primary" aria-hidden="true" />
-          <h2 className="mt-4 text-lg font-black">
-            {hasAnyTournament ? "با این فیلتر مسابقه‌ای نداری" : "هنوز در مسابقه‌ای ثبت‌نام نکرده‌ای"}
-          </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-7 text-muted-foreground">
-            {hasAnyTournament
-              ? "فیلترها را تغییر بده تا بقیه مسابقاتت را ببینی."
-              : "مسابقه مناسب را پیدا کن و بعد از ثبت‌نام، وضعیت حضورت از همین صفحه قابل پیگیری است."}
-          </p>
-          <div className="mt-5 flex flex-wrap justify-center gap-2">
-            {hasAnyTournament && (
-              <button
-                type="button"
-                onClick={onResetFilters}
-                className="inline-flex min-h-11 items-center rounded-xl border border-border bg-elevated px-4 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              >
-                نمایش همه مسابقات من
-              </button>
-            )}
-            <Link
-              to="/tournaments"
-              className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-black text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              پیدا کردن مسابقه
-            </Link>
-          </div>
-        </section>
+        <EmptyState
+          text="هنوز در مسابقه‌ای ثبت‌نام نکرده‌ای"
+          ctaLabel="پیدا کردن مسابقه"
+          ctaTo="/tournaments"
+        />
       )}
 
       {data.pagination.totalPages > 1 && (
-        <nav className="flex items-center justify-center gap-2" aria-label="صفحه‌بندی مسابقات من">
-          <button
-            type="button"
-            disabled={data.pagination.currentPage <= 1}
-            onClick={() => onPageChange(data.pagination.currentPage - 1)}
-            className="min-h-11 rounded-xl border border-border bg-card px-4 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            صفحه قبل
-          </button>
-          <span className="px-2 text-xs text-muted-foreground">
-            صفحه {formatNumber(data.pagination.currentPage)} از {formatNumber(data.pagination.totalPages)}
-          </span>
-          <button
-            type="button"
-            disabled={data.pagination.currentPage >= data.pagination.totalPages}
-            onClick={() => onPageChange(data.pagination.currentPage + 1)}
-            className="min-h-11 rounded-xl border border-border bg-card px-4 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            صفحه بعد
-          </button>
-        </nav>
+        <Pager
+          onPrev={() => onPageChange(data.pagination.currentPage - 1)}
+          onNext={() => onPageChange(data.pagination.currentPage + 1)}
+          canPrev={data.pagination.currentPage > 1}
+          canNext={data.pagination.currentPage < data.pagination.totalPages}
+          status={
+            <>
+              صفحه {formatNumber(data.pagination.currentPage)} از{" "}
+              {formatNumber(data.pagination.totalPages)}
+            </>
+          }
+        />
       )}
     </div>
   );
 }
+

@@ -1,3 +1,4 @@
+import { ArenaHero } from "@/components/competitive/elite-arena-r103";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ChevronLeft, ChevronRight, Gamepad2, MapPin, RotateCcw, Scale, Trophy } from "lucide-react";
 import { TournamentLayout } from "@/components/tournament/tournament-layout";
@@ -32,7 +33,8 @@ export function TournamentDiscoveryPage({ data, query, onUpdate, onReset, onPage
   return (
     <TournamentLayout pageOwnsMain>
       <main>
-        <section className="border-b border-border bg-gradient-to-l from-primary/15 via-transparent to-secondary/5" aria-labelledby="tournaments-title">
+        <ArenaHero kind="tournaments">
+<section className="border-b border-border bg-gradient-to-l from-primary/15 via-transparent to-secondary/5" aria-labelledby="tournaments-title">
           <div className="container mx-auto px-4 py-10 md:py-14">
             <p className="text-sm font-bold text-primary">فهرست مسابقات حضوری</p>
             <div className="mt-2 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
@@ -49,8 +51,9 @@ export function TournamentDiscoveryPage({ data, query, onUpdate, onReset, onPage
             </div>
           </div>
         </section>
+</ArenaHero>
 
-        <section className="container mx-auto px-4 py-7 md:py-9" aria-label="جست‌وجو و فهرست مسابقات">
+        <section className="container mx-auto px-3 py-4 md:px-4 md:py-7" aria-label="جست‌وجو و فهرست مسابقات">
           <TournamentFinder query={query} filters={data.filters} onUpdate={onUpdate} />
           <AdvancedTournamentFilters query={query} filters={data.filters} onUpdate={onUpdate} onReset={onReset} />
           <ResultsToolbar query={query} filters={data.filters} count={data.pagination.totalItems} onUpdate={onUpdate} onReset={onReset} />
@@ -63,7 +66,7 @@ export function TournamentDiscoveryPage({ data, query, onUpdate, onReset, onPage
           )}
 
           {gridItems.length > 0 && (
-            <section className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3" aria-label="نتایج مسابقات">
+            <section className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3" aria-label="نتایج مسابقات">
               {gridItems.map((tournament) => <TournamentInventoryCard key={tournament.tournamentId} tournament={tournament} />)}
             </section>
           )}
@@ -170,3 +173,4 @@ export function TournamentDiscoveryErrorState({ onRetry }: { onRetry: () => void
     </TournamentLayout>
   );
 }
+

@@ -10,3 +10,4 @@ export function selectHostApplicationRepository(): HostApplicationRepository {
 }
 
 export const hostApplicationRepository = selectHostApplicationRepository();
+

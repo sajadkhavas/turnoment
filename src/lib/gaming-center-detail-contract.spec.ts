@@ -73,3 +73,4 @@ const leakedTournament = { ...tournament, venueInternalId: "secret" };
 assert.equal(gamingCenterDetailTournamentSchema.safeParse(leakedTournament).success, false);
 
 console.log("gaming-center-detail contract checks passed");
+
