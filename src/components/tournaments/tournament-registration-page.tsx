@@ -1,3 +1,4 @@
+import { publicTournamentDate, publicTournamentTime } from "@/lib/public-tournament-presentation";
 import { Link, useRouter } from "@tanstack/react-router";
 import { CheckCircle2, ChevronLeft, ShieldCheck, TicketCheck, Users } from "lucide-react";
 import { useMemo, useState, type FormEvent, type ReactNode } from "react";
@@ -260,7 +261,7 @@ function RegistrationShell({ context, children }: { context: TournamentRegistrat
           <div className="mb-6">
             <p className="text-sm font-bold text-primary">ثبت‌نام مسابقه</p>
             <h1 className="mt-1 text-3xl font-black">{context.tournament.title}</h1>
-            <p className="mt-2 text-sm text-muted-foreground">{context.tournament.game} · {context.tournament.displayDate} · {context.tournament.displayTime}</p>
+            <p className="mt-2 text-sm text-muted-foreground">{context.tournament.game} · {publicTournamentDate(context.tournament.displayDate)} · {publicTournamentTime(context.tournament.displayTime)}</p>
           </div>
           {children}
         </div>
@@ -304,3 +305,4 @@ export function TournamentRegistrationSkeleton() {
     </main>
   );
 }
+

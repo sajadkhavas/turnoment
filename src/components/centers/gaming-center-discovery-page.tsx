@@ -236,7 +236,7 @@ export function GamingCenterDiscoveryPage({
               <Link to="/games" className="group rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <Monitor className="h-5 w-5 text-primary" aria-hidden="true" />
                 <h3 className="mt-3 text-sm font-black">بازی‌های رقابتی</h3>
-                <p className="mt-1 text-xs leading-6 text-muted-foreground">بازی‌های موجود در Turnoment را ببین و وارد مسیر رقابتی هر عنوان شو.</p>
+                <p className="mt-1 text-xs leading-6 text-muted-foreground">بازی‌های موجود در تورنو مچ را ببین و وارد مسیر رقابتی هر عنوان شو.</p>
                 <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-primary">مشاهده بازی‌ها <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" aria-hidden="true" /></span>
               </Link>
             </div>
@@ -288,3 +288,4 @@ export function GamingCenterDiscoveryErrorState({ onRetry }: { onRetry: () => vo
     </TournamentLayout>
   );
 }
+

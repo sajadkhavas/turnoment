@@ -11,3 +11,4 @@ export function sanitizeRegisterRedirect(value: unknown) {
     return "/dashboard";
   }
 }
+

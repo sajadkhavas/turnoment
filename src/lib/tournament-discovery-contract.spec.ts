@@ -126,3 +126,4 @@ const privateLeak = { ...basePage, phone: "09120000000" };
 assert.equal(tournamentDiscoveryPageSchema.safeParse(privateLeak).success, false);
 
 console.log("tournament-discovery contract checks passed");
+

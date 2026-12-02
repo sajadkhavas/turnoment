@@ -68,3 +68,4 @@ export interface PlayerSettingsRepository {
   getSettings(): Promise<PlayerSettingsLoadResult>;
   saveSettings(request: PlayerSettingsSaveRequest): Promise<PlayerSettingsSaveAction>;
 }
+

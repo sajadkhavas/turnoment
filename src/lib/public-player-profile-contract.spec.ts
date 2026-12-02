@@ -77,3 +77,4 @@ const malformedAvatar = { ...sajjad.profile, avatarUrl: "javascript:alert(1)" };
 assert.equal(publicPlayerProfileSchema.safeParse(malformedAvatar).success, false);
 
 console.log("public-player-profile contract checks passed");
+

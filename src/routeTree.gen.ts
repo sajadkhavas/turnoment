@@ -20,9 +20,14 @@ import { Route as CentersIndexRouteImport } from './routes/centers.index'
 import { Route as CentersIdRouteImport } from './routes/centers.$id'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
 import { Route as DashboardAchievementsRouteImport } from './routes/dashboard.achievements'
+import { Route as DashboardCenterRouteImport } from './routes/dashboard.center'
 import { Route as DashboardChallengesRouteImport } from './routes/dashboard.challenges'
+import { Route as DashboardFinanceRouteImport } from './routes/dashboard.finance'
+import { Route as DashboardHostingRouteImport } from './routes/dashboard.hosting'
 import { Route as DashboardMatchesRouteImport } from './routes/dashboard.matches'
+import { Route as DashboardMediaRouteImport } from './routes/dashboard.media'
 import { Route as DashboardNotificationsRouteImport } from './routes/dashboard.notifications'
+import { Route as DashboardPrizesRouteImport } from './routes/dashboard.prizes'
 import { Route as DashboardProfileRouteImport } from './routes/dashboard.profile'
 import { Route as DashboardRivalriesRouteImport } from './routes/dashboard.rivalries'
 import { Route as DashboardSettingsRouteImport } from './routes/dashboard.settings'
@@ -31,11 +36,25 @@ import { Route as DashboardTournamentsRouteImport } from './routes/dashboard.tou
 import { Route as GamesIndexRouteImport } from './routes/games.index'
 import { Route as GamesSlugRouteImport } from './routes/games.$slug'
 import { Route as PlayersUsernameRouteImport } from './routes/players.$username'
+import { Route as TeamsIndexRouteImport } from './routes/teams.index'
+import { Route as TeamsIdRouteImport } from './routes/teams.$id'
 import { Route as TournamentsIndexRouteImport } from './routes/tournaments.index'
 import { Route as TournamentsIdRouteImport } from './routes/tournaments.$id'
+import { Route as DashboardCenterTournamentsIdRouteImport } from './routes/dashboard.center-tournaments.$id'
+import { Route as DashboardCenterIndexRouteImport } from './routes/dashboard.center.index'
+import { Route as DashboardCenterEquipmentRouteImport } from './routes/dashboard.center.equipment'
+import { Route as DashboardCenterFinanceRouteImport } from './routes/dashboard.center.finance'
+import { Route as DashboardCenterOperationsRouteImport } from './routes/dashboard.center.operations'
+import { Route as DashboardCenterParticipantsRouteImport } from './routes/dashboard.center.participants'
+import { Route as DashboardCenterPerformanceRouteImport } from './routes/dashboard.center.performance'
+import { Route as DashboardCenterProfileRouteImport } from './routes/dashboard.center.profile'
+import { Route as DashboardCenterSettingsRouteImport } from './routes/dashboard.center.settings'
+import { Route as DashboardCenterStaffRouteImport } from './routes/dashboard.center.staff'
+import { Route as DashboardCenterTournamentsRouteImport } from './routes/dashboard.center.tournaments'
 import { Route as MatchesIdDisputeRouteImport } from './routes/matches.$id_.dispute'
 import { Route as MatchesIdResultRouteImport } from './routes/matches.$id_.result'
 import { Route as TournamentsIdRegisterRouteImport } from './routes/tournaments.$id_.register'
+import { Route as DashboardCenterTournamentsIdIndexRouteImport } from './routes/dashboard.center-tournaments.$id.index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -92,9 +111,24 @@ const DashboardAchievementsRoute = DashboardAchievementsRouteImport.update({
   path: '/achievements',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardCenterRoute = DashboardCenterRouteImport.update({
+  id: '/center',
+  path: '/center',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardChallengesRoute = DashboardChallengesRouteImport.update({
   id: '/challenges',
   path: '/challenges',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardFinanceRoute = DashboardFinanceRouteImport.update({
+  id: '/finance',
+  path: '/finance',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardHostingRoute = DashboardHostingRouteImport.update({
+  id: '/hosting',
+  path: '/hosting',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardMatchesRoute = DashboardMatchesRouteImport.update({
@@ -102,9 +136,19 @@ const DashboardMatchesRoute = DashboardMatchesRouteImport.update({
   path: '/matches',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardMediaRoute = DashboardMediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardNotificationsRoute = DashboardNotificationsRouteImport.update({
   id: '/notifications',
   path: '/notifications',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardPrizesRoute = DashboardPrizesRouteImport.update({
+  id: '/prizes',
+  path: '/prizes',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardProfileRoute = DashboardProfileRouteImport.update({
@@ -147,6 +191,16 @@ const PlayersUsernameRoute = PlayersUsernameRouteImport.update({
   path: '/players/$username',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TeamsIndexRoute = TeamsIndexRouteImport.update({
+  id: '/teams/',
+  path: '/teams/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamsIdRoute = TeamsIdRouteImport.update({
+  id: '/teams/$id',
+  path: '/teams/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TournamentsIndexRoute = TournamentsIndexRouteImport.update({
   id: '/tournaments/',
   path: '/tournaments/',
@@ -157,6 +211,67 @@ const TournamentsIdRoute = TournamentsIdRouteImport.update({
   path: '/tournaments/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardCenterTournamentsIdRoute =
+  DashboardCenterTournamentsIdRouteImport.update({
+    id: '/center-tournaments/$id',
+    path: '/center-tournaments/$id',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardCenterIndexRoute = DashboardCenterIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardCenterRoute,
+} as any)
+const DashboardCenterEquipmentRoute =
+  DashboardCenterEquipmentRouteImport.update({
+    id: '/equipment',
+    path: '/equipment',
+    getParentRoute: () => DashboardCenterRoute,
+  } as any)
+const DashboardCenterFinanceRoute = DashboardCenterFinanceRouteImport.update({
+  id: '/finance',
+  path: '/finance',
+  getParentRoute: () => DashboardCenterRoute,
+} as any)
+const DashboardCenterOperationsRoute =
+  DashboardCenterOperationsRouteImport.update({
+    id: '/operations',
+    path: '/operations',
+    getParentRoute: () => DashboardCenterRoute,
+  } as any)
+const DashboardCenterParticipantsRoute =
+  DashboardCenterParticipantsRouteImport.update({
+    id: '/participants',
+    path: '/participants',
+    getParentRoute: () => DashboardCenterRoute,
+  } as any)
+const DashboardCenterPerformanceRoute =
+  DashboardCenterPerformanceRouteImport.update({
+    id: '/performance',
+    path: '/performance',
+    getParentRoute: () => DashboardCenterRoute,
+  } as any)
+const DashboardCenterProfileRoute = DashboardCenterProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => DashboardCenterRoute,
+} as any)
+const DashboardCenterSettingsRoute = DashboardCenterSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => DashboardCenterRoute,
+} as any)
+const DashboardCenterStaffRoute = DashboardCenterStaffRouteImport.update({
+  id: '/staff',
+  path: '/staff',
+  getParentRoute: () => DashboardCenterRoute,
+} as any)
+const DashboardCenterTournamentsRoute =
+  DashboardCenterTournamentsRouteImport.update({
+    id: '/tournaments',
+    path: '/tournaments',
+    getParentRoute: () => DashboardCenterRoute,
+  } as any)
 const MatchesIdDisputeRoute = MatchesIdDisputeRouteImport.update({
   id: '/matches/$id_/dispute',
   path: '/matches/$id/dispute',
@@ -172,6 +287,12 @@ const TournamentsIdRegisterRoute = TournamentsIdRegisterRouteImport.update({
   path: '/tournaments/$id/register',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardCenterTournamentsIdIndexRoute =
+  DashboardCenterTournamentsIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => DashboardCenterTournamentsIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -183,9 +304,14 @@ export interface FileRoutesByFullPath {
   '/rules': typeof RulesRoute
   '/centers/$id': typeof CentersIdRoute
   '/dashboard/achievements': typeof DashboardAchievementsRoute
+  '/dashboard/center': typeof DashboardCenterRouteWithChildren
   '/dashboard/challenges': typeof DashboardChallengesRoute
+  '/dashboard/finance': typeof DashboardFinanceRoute
+  '/dashboard/hosting': typeof DashboardHostingRoute
   '/dashboard/matches': typeof DashboardMatchesRoute
+  '/dashboard/media': typeof DashboardMediaRoute
   '/dashboard/notifications': typeof DashboardNotificationsRoute
+  '/dashboard/prizes': typeof DashboardPrizesRoute
   '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/rivalries': typeof DashboardRivalriesRoute
   '/dashboard/settings': typeof DashboardSettingsRoute
@@ -193,14 +319,28 @@ export interface FileRoutesByFullPath {
   '/dashboard/tournaments': typeof DashboardTournamentsRoute
   '/games/$slug': typeof GamesSlugRoute
   '/players/$username': typeof PlayersUsernameRoute
+  '/teams/$id': typeof TeamsIdRoute
   '/tournaments/$id': typeof TournamentsIdRoute
   '/centers/': typeof CentersIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/games/': typeof GamesIndexRoute
+  '/teams/': typeof TeamsIndexRoute
   '/tournaments/': typeof TournamentsIndexRoute
+  '/dashboard/center-tournaments/$id': typeof DashboardCenterTournamentsIdRouteWithChildren
+  '/dashboard/center/equipment': typeof DashboardCenterEquipmentRoute
+  '/dashboard/center/finance': typeof DashboardCenterFinanceRoute
+  '/dashboard/center/operations': typeof DashboardCenterOperationsRoute
+  '/dashboard/center/participants': typeof DashboardCenterParticipantsRoute
+  '/dashboard/center/performance': typeof DashboardCenterPerformanceRoute
+  '/dashboard/center/profile': typeof DashboardCenterProfileRoute
+  '/dashboard/center/settings': typeof DashboardCenterSettingsRoute
+  '/dashboard/center/staff': typeof DashboardCenterStaffRoute
+  '/dashboard/center/tournaments': typeof DashboardCenterTournamentsRoute
   '/matches/$id/dispute': typeof MatchesIdDisputeRoute
   '/matches/$id/result': typeof MatchesIdResultRoute
   '/tournaments/$id/register': typeof TournamentsIdRegisterRoute
+  '/dashboard/center/': typeof DashboardCenterIndexRoute
+  '/dashboard/center-tournaments/$id/': typeof DashboardCenterTournamentsIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -212,8 +352,12 @@ export interface FileRoutesByTo {
   '/centers/$id': typeof CentersIdRoute
   '/dashboard/achievements': typeof DashboardAchievementsRoute
   '/dashboard/challenges': typeof DashboardChallengesRoute
+  '/dashboard/finance': typeof DashboardFinanceRoute
+  '/dashboard/hosting': typeof DashboardHostingRoute
   '/dashboard/matches': typeof DashboardMatchesRoute
+  '/dashboard/media': typeof DashboardMediaRoute
   '/dashboard/notifications': typeof DashboardNotificationsRoute
+  '/dashboard/prizes': typeof DashboardPrizesRoute
   '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/rivalries': typeof DashboardRivalriesRoute
   '/dashboard/settings': typeof DashboardSettingsRoute
@@ -221,14 +365,27 @@ export interface FileRoutesByTo {
   '/dashboard/tournaments': typeof DashboardTournamentsRoute
   '/games/$slug': typeof GamesSlugRoute
   '/players/$username': typeof PlayersUsernameRoute
+  '/teams/$id': typeof TeamsIdRoute
   '/tournaments/$id': typeof TournamentsIdRoute
   '/centers': typeof CentersIndexRoute
   '/dashboard': typeof DashboardIndexRoute
   '/games': typeof GamesIndexRoute
+  '/teams': typeof TeamsIndexRoute
   '/tournaments': typeof TournamentsIndexRoute
+  '/dashboard/center/equipment': typeof DashboardCenterEquipmentRoute
+  '/dashboard/center/finance': typeof DashboardCenterFinanceRoute
+  '/dashboard/center/operations': typeof DashboardCenterOperationsRoute
+  '/dashboard/center/participants': typeof DashboardCenterParticipantsRoute
+  '/dashboard/center/performance': typeof DashboardCenterPerformanceRoute
+  '/dashboard/center/profile': typeof DashboardCenterProfileRoute
+  '/dashboard/center/settings': typeof DashboardCenterSettingsRoute
+  '/dashboard/center/staff': typeof DashboardCenterStaffRoute
+  '/dashboard/center/tournaments': typeof DashboardCenterTournamentsRoute
   '/matches/$id/dispute': typeof MatchesIdDisputeRoute
   '/matches/$id/result': typeof MatchesIdResultRoute
   '/tournaments/$id/register': typeof TournamentsIdRegisterRoute
+  '/dashboard/center': typeof DashboardCenterIndexRoute
+  '/dashboard/center-tournaments/$id': typeof DashboardCenterTournamentsIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -241,9 +398,14 @@ export interface FileRoutesById {
   '/rules': typeof RulesRoute
   '/centers/$id': typeof CentersIdRoute
   '/dashboard/achievements': typeof DashboardAchievementsRoute
+  '/dashboard/center': typeof DashboardCenterRouteWithChildren
   '/dashboard/challenges': typeof DashboardChallengesRoute
+  '/dashboard/finance': typeof DashboardFinanceRoute
+  '/dashboard/hosting': typeof DashboardHostingRoute
   '/dashboard/matches': typeof DashboardMatchesRoute
+  '/dashboard/media': typeof DashboardMediaRoute
   '/dashboard/notifications': typeof DashboardNotificationsRoute
+  '/dashboard/prizes': typeof DashboardPrizesRoute
   '/dashboard/profile': typeof DashboardProfileRoute
   '/dashboard/rivalries': typeof DashboardRivalriesRoute
   '/dashboard/settings': typeof DashboardSettingsRoute
@@ -251,14 +413,28 @@ export interface FileRoutesById {
   '/dashboard/tournaments': typeof DashboardTournamentsRoute
   '/games/$slug': typeof GamesSlugRoute
   '/players/$username': typeof PlayersUsernameRoute
+  '/teams/$id': typeof TeamsIdRoute
   '/tournaments/$id': typeof TournamentsIdRoute
   '/centers/': typeof CentersIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/games/': typeof GamesIndexRoute
+  '/teams/': typeof TeamsIndexRoute
   '/tournaments/': typeof TournamentsIndexRoute
+  '/dashboard/center-tournaments/$id': typeof DashboardCenterTournamentsIdRouteWithChildren
+  '/dashboard/center/equipment': typeof DashboardCenterEquipmentRoute
+  '/dashboard/center/finance': typeof DashboardCenterFinanceRoute
+  '/dashboard/center/operations': typeof DashboardCenterOperationsRoute
+  '/dashboard/center/participants': typeof DashboardCenterParticipantsRoute
+  '/dashboard/center/performance': typeof DashboardCenterPerformanceRoute
+  '/dashboard/center/profile': typeof DashboardCenterProfileRoute
+  '/dashboard/center/settings': typeof DashboardCenterSettingsRoute
+  '/dashboard/center/staff': typeof DashboardCenterStaffRoute
+  '/dashboard/center/tournaments': typeof DashboardCenterTournamentsRoute
   '/matches/$id_/dispute': typeof MatchesIdDisputeRoute
   '/matches/$id_/result': typeof MatchesIdResultRoute
   '/tournaments/$id_/register': typeof TournamentsIdRegisterRoute
+  '/dashboard/center/': typeof DashboardCenterIndexRoute
+  '/dashboard/center-tournaments/$id/': typeof DashboardCenterTournamentsIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -272,9 +448,14 @@ export interface FileRouteTypes {
     | '/rules'
     | '/centers/$id'
     | '/dashboard/achievements'
+    | '/dashboard/center'
     | '/dashboard/challenges'
+    | '/dashboard/finance'
+    | '/dashboard/hosting'
     | '/dashboard/matches'
+    | '/dashboard/media'
     | '/dashboard/notifications'
+    | '/dashboard/prizes'
     | '/dashboard/profile'
     | '/dashboard/rivalries'
     | '/dashboard/settings'
@@ -282,14 +463,28 @@ export interface FileRouteTypes {
     | '/dashboard/tournaments'
     | '/games/$slug'
     | '/players/$username'
+    | '/teams/$id'
     | '/tournaments/$id'
     | '/centers/'
     | '/dashboard/'
     | '/games/'
+    | '/teams/'
     | '/tournaments/'
+    | '/dashboard/center-tournaments/$id'
+    | '/dashboard/center/equipment'
+    | '/dashboard/center/finance'
+    | '/dashboard/center/operations'
+    | '/dashboard/center/participants'
+    | '/dashboard/center/performance'
+    | '/dashboard/center/profile'
+    | '/dashboard/center/settings'
+    | '/dashboard/center/staff'
+    | '/dashboard/center/tournaments'
     | '/matches/$id/dispute'
     | '/matches/$id/result'
     | '/tournaments/$id/register'
+    | '/dashboard/center/'
+    | '/dashboard/center-tournaments/$id/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -301,8 +496,12 @@ export interface FileRouteTypes {
     | '/centers/$id'
     | '/dashboard/achievements'
     | '/dashboard/challenges'
+    | '/dashboard/finance'
+    | '/dashboard/hosting'
     | '/dashboard/matches'
+    | '/dashboard/media'
     | '/dashboard/notifications'
+    | '/dashboard/prizes'
     | '/dashboard/profile'
     | '/dashboard/rivalries'
     | '/dashboard/settings'
@@ -310,14 +509,27 @@ export interface FileRouteTypes {
     | '/dashboard/tournaments'
     | '/games/$slug'
     | '/players/$username'
+    | '/teams/$id'
     | '/tournaments/$id'
     | '/centers'
     | '/dashboard'
     | '/games'
+    | '/teams'
     | '/tournaments'
+    | '/dashboard/center/equipment'
+    | '/dashboard/center/finance'
+    | '/dashboard/center/operations'
+    | '/dashboard/center/participants'
+    | '/dashboard/center/performance'
+    | '/dashboard/center/profile'
+    | '/dashboard/center/settings'
+    | '/dashboard/center/staff'
+    | '/dashboard/center/tournaments'
     | '/matches/$id/dispute'
     | '/matches/$id/result'
     | '/tournaments/$id/register'
+    | '/dashboard/center'
+    | '/dashboard/center-tournaments/$id'
   id:
     | '__root__'
     | '/'
@@ -329,9 +541,14 @@ export interface FileRouteTypes {
     | '/rules'
     | '/centers/$id'
     | '/dashboard/achievements'
+    | '/dashboard/center'
     | '/dashboard/challenges'
+    | '/dashboard/finance'
+    | '/dashboard/hosting'
     | '/dashboard/matches'
+    | '/dashboard/media'
     | '/dashboard/notifications'
+    | '/dashboard/prizes'
     | '/dashboard/profile'
     | '/dashboard/rivalries'
     | '/dashboard/settings'
@@ -339,14 +556,28 @@ export interface FileRouteTypes {
     | '/dashboard/tournaments'
     | '/games/$slug'
     | '/players/$username'
+    | '/teams/$id'
     | '/tournaments/$id'
     | '/centers/'
     | '/dashboard/'
     | '/games/'
+    | '/teams/'
     | '/tournaments/'
+    | '/dashboard/center-tournaments/$id'
+    | '/dashboard/center/equipment'
+    | '/dashboard/center/finance'
+    | '/dashboard/center/operations'
+    | '/dashboard/center/participants'
+    | '/dashboard/center/performance'
+    | '/dashboard/center/profile'
+    | '/dashboard/center/settings'
+    | '/dashboard/center/staff'
+    | '/dashboard/center/tournaments'
     | '/matches/$id_/dispute'
     | '/matches/$id_/result'
     | '/tournaments/$id_/register'
+    | '/dashboard/center/'
+    | '/dashboard/center-tournaments/$id/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -360,9 +591,11 @@ export interface RootRouteChildren {
   CentersIdRoute: typeof CentersIdRoute
   GamesSlugRoute: typeof GamesSlugRoute
   PlayersUsernameRoute: typeof PlayersUsernameRoute
+  TeamsIdRoute: typeof TeamsIdRoute
   TournamentsIdRoute: typeof TournamentsIdRoute
   CentersIndexRoute: typeof CentersIndexRoute
   GamesIndexRoute: typeof GamesIndexRoute
+  TeamsIndexRoute: typeof TeamsIndexRoute
   TournamentsIndexRoute: typeof TournamentsIndexRoute
   MatchesIdDisputeRoute: typeof MatchesIdDisputeRoute
   MatchesIdResultRoute: typeof MatchesIdResultRoute
@@ -448,11 +681,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardAchievementsRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/center': {
+      id: '/dashboard/center'
+      path: '/center'
+      fullPath: '/dashboard/center'
+      preLoaderRoute: typeof DashboardCenterRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/challenges': {
       id: '/dashboard/challenges'
       path: '/challenges'
       fullPath: '/dashboard/challenges'
       preLoaderRoute: typeof DashboardChallengesRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/finance': {
+      id: '/dashboard/finance'
+      path: '/finance'
+      fullPath: '/dashboard/finance'
+      preLoaderRoute: typeof DashboardFinanceRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/hosting': {
+      id: '/dashboard/hosting'
+      path: '/hosting'
+      fullPath: '/dashboard/hosting'
+      preLoaderRoute: typeof DashboardHostingRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/matches': {
@@ -462,11 +716,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardMatchesRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/media': {
+      id: '/dashboard/media'
+      path: '/media'
+      fullPath: '/dashboard/media'
+      preLoaderRoute: typeof DashboardMediaRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/notifications': {
       id: '/dashboard/notifications'
       path: '/notifications'
       fullPath: '/dashboard/notifications'
       preLoaderRoute: typeof DashboardNotificationsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/prizes': {
+      id: '/dashboard/prizes'
+      path: '/prizes'
+      fullPath: '/dashboard/prizes'
+      preLoaderRoute: typeof DashboardPrizesRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/profile': {
@@ -525,6 +793,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlayersUsernameRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/teams/': {
+      id: '/teams/'
+      path: '/teams'
+      fullPath: '/teams/'
+      preLoaderRoute: typeof TeamsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/teams/$id': {
+      id: '/teams/$id'
+      path: '/teams/$id'
+      fullPath: '/teams/$id'
+      preLoaderRoute: typeof TeamsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tournaments/': {
       id: '/tournaments/'
       path: '/tournaments'
@@ -538,6 +820,83 @@ declare module '@tanstack/react-router' {
       fullPath: '/tournaments/$id'
       preLoaderRoute: typeof TournamentsIdRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/center-tournaments/$id': {
+      id: '/dashboard/center-tournaments/$id'
+      path: '/center-tournaments/$id'
+      fullPath: '/dashboard/center-tournaments/$id'
+      preLoaderRoute: typeof DashboardCenterTournamentsIdRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/center/': {
+      id: '/dashboard/center/'
+      path: '/'
+      fullPath: '/dashboard/center/'
+      preLoaderRoute: typeof DashboardCenterIndexRouteImport
+      parentRoute: typeof DashboardCenterRoute
+    }
+    '/dashboard/center/equipment': {
+      id: '/dashboard/center/equipment'
+      path: '/equipment'
+      fullPath: '/dashboard/center/equipment'
+      preLoaderRoute: typeof DashboardCenterEquipmentRouteImport
+      parentRoute: typeof DashboardCenterRoute
+    }
+    '/dashboard/center/finance': {
+      id: '/dashboard/center/finance'
+      path: '/finance'
+      fullPath: '/dashboard/center/finance'
+      preLoaderRoute: typeof DashboardCenterFinanceRouteImport
+      parentRoute: typeof DashboardCenterRoute
+    }
+    '/dashboard/center/operations': {
+      id: '/dashboard/center/operations'
+      path: '/operations'
+      fullPath: '/dashboard/center/operations'
+      preLoaderRoute: typeof DashboardCenterOperationsRouteImport
+      parentRoute: typeof DashboardCenterRoute
+    }
+    '/dashboard/center/participants': {
+      id: '/dashboard/center/participants'
+      path: '/participants'
+      fullPath: '/dashboard/center/participants'
+      preLoaderRoute: typeof DashboardCenterParticipantsRouteImport
+      parentRoute: typeof DashboardCenterRoute
+    }
+    '/dashboard/center/performance': {
+      id: '/dashboard/center/performance'
+      path: '/performance'
+      fullPath: '/dashboard/center/performance'
+      preLoaderRoute: typeof DashboardCenterPerformanceRouteImport
+      parentRoute: typeof DashboardCenterRoute
+    }
+    '/dashboard/center/profile': {
+      id: '/dashboard/center/profile'
+      path: '/profile'
+      fullPath: '/dashboard/center/profile'
+      preLoaderRoute: typeof DashboardCenterProfileRouteImport
+      parentRoute: typeof DashboardCenterRoute
+    }
+    '/dashboard/center/settings': {
+      id: '/dashboard/center/settings'
+      path: '/settings'
+      fullPath: '/dashboard/center/settings'
+      preLoaderRoute: typeof DashboardCenterSettingsRouteImport
+      parentRoute: typeof DashboardCenterRoute
+    }
+    '/dashboard/center/staff': {
+      id: '/dashboard/center/staff'
+      path: '/staff'
+      fullPath: '/dashboard/center/staff'
+      preLoaderRoute: typeof DashboardCenterStaffRouteImport
+      parentRoute: typeof DashboardCenterRoute
+    }
+    '/dashboard/center/tournaments': {
+      id: '/dashboard/center/tournaments'
+      path: '/tournaments'
+      fullPath: '/dashboard/center/tournaments'
+      preLoaderRoute: typeof DashboardCenterTournamentsRouteImport
+      parentRoute: typeof DashboardCenterRoute
     }
     '/matches/$id_/dispute': {
       id: '/matches/$id_/dispute'
@@ -560,33 +919,98 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TournamentsIdRegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard/center-tournaments/$id/': {
+      id: '/dashboard/center-tournaments/$id/'
+      path: '/'
+      fullPath: '/dashboard/center-tournaments/$id/'
+      preLoaderRoute: typeof DashboardCenterTournamentsIdIndexRouteImport
+      parentRoute: typeof DashboardCenterTournamentsIdRoute
+    }
   }
 }
 
+interface DashboardCenterRouteChildren {
+  DashboardCenterEquipmentRoute: typeof DashboardCenterEquipmentRoute
+  DashboardCenterFinanceRoute: typeof DashboardCenterFinanceRoute
+  DashboardCenterOperationsRoute: typeof DashboardCenterOperationsRoute
+  DashboardCenterParticipantsRoute: typeof DashboardCenterParticipantsRoute
+  DashboardCenterPerformanceRoute: typeof DashboardCenterPerformanceRoute
+  DashboardCenterProfileRoute: typeof DashboardCenterProfileRoute
+  DashboardCenterSettingsRoute: typeof DashboardCenterSettingsRoute
+  DashboardCenterStaffRoute: typeof DashboardCenterStaffRoute
+  DashboardCenterTournamentsRoute: typeof DashboardCenterTournamentsRoute
+  DashboardCenterIndexRoute: typeof DashboardCenterIndexRoute
+}
+
+const DashboardCenterRouteChildren: DashboardCenterRouteChildren = {
+  DashboardCenterEquipmentRoute: DashboardCenterEquipmentRoute,
+  DashboardCenterFinanceRoute: DashboardCenterFinanceRoute,
+  DashboardCenterOperationsRoute: DashboardCenterOperationsRoute,
+  DashboardCenterParticipantsRoute: DashboardCenterParticipantsRoute,
+  DashboardCenterPerformanceRoute: DashboardCenterPerformanceRoute,
+  DashboardCenterProfileRoute: DashboardCenterProfileRoute,
+  DashboardCenterSettingsRoute: DashboardCenterSettingsRoute,
+  DashboardCenterStaffRoute: DashboardCenterStaffRoute,
+  DashboardCenterTournamentsRoute: DashboardCenterTournamentsRoute,
+  DashboardCenterIndexRoute: DashboardCenterIndexRoute,
+}
+
+const DashboardCenterRouteWithChildren = DashboardCenterRoute._addFileChildren(
+  DashboardCenterRouteChildren,
+)
+
+interface DashboardCenterTournamentsIdRouteChildren {
+  DashboardCenterTournamentsIdIndexRoute: typeof DashboardCenterTournamentsIdIndexRoute
+}
+
+const DashboardCenterTournamentsIdRouteChildren: DashboardCenterTournamentsIdRouteChildren =
+  {
+    DashboardCenterTournamentsIdIndexRoute:
+      DashboardCenterTournamentsIdIndexRoute,
+  }
+
+const DashboardCenterTournamentsIdRouteWithChildren =
+  DashboardCenterTournamentsIdRoute._addFileChildren(
+    DashboardCenterTournamentsIdRouteChildren,
+  )
+
 interface DashboardRouteChildren {
   DashboardAchievementsRoute: typeof DashboardAchievementsRoute
+  DashboardCenterRoute: typeof DashboardCenterRouteWithChildren
   DashboardChallengesRoute: typeof DashboardChallengesRoute
+  DashboardFinanceRoute: typeof DashboardFinanceRoute
+  DashboardHostingRoute: typeof DashboardHostingRoute
   DashboardMatchesRoute: typeof DashboardMatchesRoute
+  DashboardMediaRoute: typeof DashboardMediaRoute
   DashboardNotificationsRoute: typeof DashboardNotificationsRoute
+  DashboardPrizesRoute: typeof DashboardPrizesRoute
   DashboardProfileRoute: typeof DashboardProfileRoute
   DashboardRivalriesRoute: typeof DashboardRivalriesRoute
   DashboardSettingsRoute: typeof DashboardSettingsRoute
   DashboardTeamsRoute: typeof DashboardTeamsRoute
   DashboardTournamentsRoute: typeof DashboardTournamentsRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
+  DashboardCenterTournamentsIdRoute: typeof DashboardCenterTournamentsIdRouteWithChildren
 }
 
 const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardAchievementsRoute: DashboardAchievementsRoute,
+  DashboardCenterRoute: DashboardCenterRouteWithChildren,
   DashboardChallengesRoute: DashboardChallengesRoute,
+  DashboardFinanceRoute: DashboardFinanceRoute,
+  DashboardHostingRoute: DashboardHostingRoute,
   DashboardMatchesRoute: DashboardMatchesRoute,
+  DashboardMediaRoute: DashboardMediaRoute,
   DashboardNotificationsRoute: DashboardNotificationsRoute,
+  DashboardPrizesRoute: DashboardPrizesRoute,
   DashboardProfileRoute: DashboardProfileRoute,
   DashboardRivalriesRoute: DashboardRivalriesRoute,
   DashboardSettingsRoute: DashboardSettingsRoute,
   DashboardTeamsRoute: DashboardTeamsRoute,
   DashboardTournamentsRoute: DashboardTournamentsRoute,
   DashboardIndexRoute: DashboardIndexRoute,
+  DashboardCenterTournamentsIdRoute:
+    DashboardCenterTournamentsIdRouteWithChildren,
 }
 
 const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
@@ -604,9 +1028,11 @@ const rootRouteChildren: RootRouteChildren = {
   CentersIdRoute: CentersIdRoute,
   GamesSlugRoute: GamesSlugRoute,
   PlayersUsernameRoute: PlayersUsernameRoute,
+  TeamsIdRoute: TeamsIdRoute,
   TournamentsIdRoute: TournamentsIdRoute,
   CentersIndexRoute: CentersIndexRoute,
   GamesIndexRoute: GamesIndexRoute,
+  TeamsIndexRoute: TeamsIndexRoute,
   TournamentsIndexRoute: TournamentsIndexRoute,
   MatchesIdDisputeRoute: MatchesIdDisputeRoute,
   MatchesIdResultRoute: MatchesIdResultRoute,

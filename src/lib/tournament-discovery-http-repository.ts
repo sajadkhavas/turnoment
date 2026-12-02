@@ -35,3 +35,4 @@ export class ApiTournamentDiscoveryRepository implements TournamentDiscoveryRepo
     return tournamentDiscoveryPageSchema.parse(await response.json());
   }
 }
+

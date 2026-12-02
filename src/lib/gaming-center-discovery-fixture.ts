@@ -99,3 +99,4 @@ export class MockGamingCenterDiscoveryRepository implements GamingCenterDiscover
     return getGamingCenterDiscoveryFixture(query);
   }
 }
+

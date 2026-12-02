@@ -3,7 +3,7 @@ import { RulesPage } from "@/components/rules/rules-page";
 import { TournamentLayout } from "@/components/tournament/tournament-layout";
 import { rulesPageRepository } from "@/lib/rules-page-repository";
 
-const FALLBACK_TITLE = "قوانین و شرایط شرکت در تورنمنت‌ها | Turnoment";
+const FALLBACK_TITLE = "قوانین و شرایط شرکت در تورنمنت‌ها | تورنو مچ";
 
 export const Route = createFileRoute("/rules")({
   ssr: true,
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/rules")({
         { property: "og:title", content: loaderData.seo.openGraph.title },
         { property: "og:description", content: loaderData.seo.openGraph.description },
         { property: "og:type", content: loaderData.seo.openGraph.type },
-        { property: "og:site_name", content: "Turnoment" },
+        { property: "og:site_name", content: "تورنو مچ" },
         { property: "og:url", content: loaderData.seo.openGraph.url },
         { name: "twitter:card", content: "summary" },
       ],

@@ -1,3 +1,5 @@
+import { ElitePlayerIdentity, IdentityRank } from "./elite-player-identity";
+import { RatingWithTier } from "@/components/competitive/rank-emblem";
 import { Link } from "@tanstack/react-router";
 import {
   CalendarDays,
@@ -54,14 +56,18 @@ export function PublicPlayerProfilePage({ profile }: { profile: PublicPlayerProf
 
   return (
     <TournamentLayout pageOwnsMain>
-      <main className="container mx-auto px-4 py-8 sm:py-10 lg:py-12">
+      <main className="container mx-auto px-3 py-4 sm:px-6 sm:py-8 lg:py-10">
+        <Link to="/ranking" hash="player-search" className="mb-4 inline-flex min-h-11 items-center text-sm font-bold text-primary hover:underline">جست‌وجوی بازیکن دیگر</Link>
         <section
           aria-labelledby="player-profile-title"
-          className="overflow-hidden rounded-3xl border border-border bg-card"
+          data-elite-profile-hero="true" className="overflow-hidden rounded-3xl border border-violet-400/25 bg-[#110d1b] text-white shadow-xl"
         >
-          <div className="relative border-b border-border bg-gradient-to-l from-primary/10 via-card to-secondary/10 px-5 py-7 sm:px-7 sm:py-9 lg:px-9">
-            <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-              <div className="grid h-24 w-24 shrink-0 place-items-center overflow-hidden rounded-3xl border border-border bg-background/80 shadow-sm sm:h-28 sm:w-28">
+          <div className="relative isolate overflow-hidden border-b border-violet-400/20 px-4 py-5 sm:px-8 sm:py-8"
+            style={{
+              background: "radial-gradient(ellipse at 80% 10%, #7651ae55, transparent 55%), radial-gradient(ellipse at 0% 100%, #168eab22, transparent 50%), linear-gradient(135deg,#21142f,#100d19)",
+            }}>
+            <div data-compact-player-header="true" className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 sm:gap-5 lg:gap-8">
+              <div className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-xl border-2 border-violet-300/60 bg-[#251b38] shadow-[0_0_20px_rgba(167,139,250,.2)] sm:size-20 sm:rounded-2xl lg:size-28">
                 {profile.avatarUrl ? (
                   <img
                     src={profile.avatarUrl}
@@ -78,11 +84,11 @@ export function PublicPlayerProfilePage({ profile }: { profile: PublicPlayerProf
               </div>
 
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold text-primary">بازیکن Turnoment</p>
-                <h1 id="player-profile-title" className="mt-2 break-words text-3xl font-black tracking-tight sm:text-4xl">
+                <p className="text-xs font-bold text-primary">بازیکن تورنو مچ</p>
+                <h1 id="player-profile-title" className="mt-1 break-words text-lg font-black leading-snug tracking-tight [overflow-wrap:anywhere] sm:text-3xl lg:text-4xl">
                   پروفایل {profile.gamerTag}
                 </h1>
-                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+                <div className="mt-2 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 break-all text-[10px] text-slate-300 sm:gap-x-4 sm:text-sm">
                   <span dir="ltr" className="font-mono-num">@{profile.username}</span>
                   {profile.city ? (
                     <span className="inline-flex items-center gap-1.5">
@@ -97,27 +103,29 @@ export function PublicPlayerProfilePage({ profile }: { profile: PublicPlayerProf
                   </p>
                 ) : null}
               </div>
+
+              <IdentityRank profile={profile} />
             </div>
           </div>
 
-          <div className="grid gap-3 p-5 sm:grid-cols-3 sm:p-7 lg:px-9">
+          <div className="grid grid-cols-3 gap-1.5 p-2 sm:gap-3 sm:p-5 lg:px-8">
             <Link
               to="/ranking"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-4 text-sm font-bold transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex min-w-0 min-h-11 items-center justify-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-1 py-2 text-center text-[9px] font-bold leading-4 text-slate-200 transition-colors hover:border-violet-300/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-2 sm:px-4 sm:text-xs"
             >
               <Trophy className="h-4 w-4" aria-hidden="true" />
               مشاهده رتبه‌بندی بازیکنان
             </Link>
             <Link
               to="/games"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-4 text-sm font-bold transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex min-w-0 min-h-11 items-center justify-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-1 py-2 text-center text-[9px] font-bold leading-4 text-slate-200 transition-colors hover:border-violet-300/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-2 sm:px-4 sm:text-xs"
             >
               <Gamepad2 className="h-4 w-4" aria-hidden="true" />
               مشاهده بازی‌ها
             </Link>
             <Link
               to="/tournaments"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-4 text-sm font-bold transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex min-w-0 min-h-11 items-center justify-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-1 py-2 text-center text-[9px] font-bold leading-4 text-slate-200 transition-colors hover:border-violet-300/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-2 sm:px-4 sm:text-xs"
             >
               <Swords className="h-4 w-4" aria-hidden="true" />
               مشاهده مسابقات
@@ -125,7 +133,9 @@ export function PublicPlayerProfilePage({ profile }: { profile: PublicPlayerProf
           </div>
         </section>
 
-        <section className="mt-8" aria-labelledby="competitive-status-title">
+        <ElitePlayerIdentity key={profile.playerId} profile={profile} />
+
+        <section className="mt-6" aria-labelledby="competitive-status-title">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-xs font-bold text-primary">وضعیت رقابتی منتشرشده</p>
@@ -163,7 +173,7 @@ export function PublicPlayerProfilePage({ profile }: { profile: PublicPlayerProf
               to="/tournaments"
               className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-bold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              همه مسابقات Turnoment
+              همه مسابقات تورنو مچ
             </Link>
           </div>
 
@@ -192,7 +202,7 @@ function CompetitiveSnapshotCard({ snapshot }: { snapshot: PublicPlayerCompetiti
       : Minus;
 
   return (
-    <article className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+    <article className="rounded-2xl border border-violet-400/15 bg-card p-3 shadow-sm sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <Link
@@ -211,7 +221,14 @@ function CompetitiveSnapshotCard({ snapshot }: { snapshot: PublicPlayerCompetiti
       </div>
 
       <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label="امتیاز" value={formatNumber(snapshot.rating)} />
+        <div className="min-w-0 rounded-xl border border-violet-400/20 bg-background/60 p-3">
+          <dt className="text-[11px] text-muted-foreground">Elo</dt>
+          <dd className="mt-1 text-sm font-black">
+            <RatingWithTier rating={snapshot.rating} played={snapshot.played}>
+              {formatNumber(snapshot.rating)}
+            </RatingWithTier>
+          </dd>
+        </div>
         <Stat label="رتبه" value={snapshot.rank ? formatNumber(snapshot.rank) : "بدون رتبه"} />
         <Stat label="بازی" value={formatNumber(snapshot.played)} />
         <Stat
@@ -297,3 +314,4 @@ export function PublicPlayerProfileErrorState({ onRetry }: { onRetry: () => void
     </TournamentLayout>
   );
 }
+

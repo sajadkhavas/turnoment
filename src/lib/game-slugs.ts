@@ -10,3 +10,4 @@ const GAME_SLUG_BY_ID: Record<string, string> = {
 export function publicGameSlug(gameId: string) {
   return GAME_SLUG_BY_ID[gameId] ?? gameId;
 }
+

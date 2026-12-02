@@ -5,6 +5,7 @@ import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp
 import {
   normalizeIranMobileForUi,
   normalizeOtpCode,
+  playerLoginDestination,
   type OtpChallenge,
 } from "@/lib/login-auth-contract";
 import { loginAuthRepository } from "@/lib/login-auth-repository";
@@ -47,7 +48,7 @@ export function OtpRegisterPage({ redirectTo }: { redirectTo: string }) {
     void loginAuthRepository
       .getSession()
       .then((session) => {
-        if (active && session.state === "authenticated") window.location.replace(redirectTo);
+        if (active && session.state === "authenticated") window.location.replace(session.player.profile.public_username === null || (session.player.profile.public_username && !session.player.profile.display_name.trim()) ? "/dashboard/profile?setup=1&next=" + encodeURIComponent(redirectTo) : playerLoginDestination(session.player, redirectTo));
       })
       .catch(() => {
         // Session preflight is only a navigation optimization. OTP remains usable if it cannot be confirmed.
@@ -119,8 +120,8 @@ export function OtpRegisterPage({ redirectTo }: { redirectTo: string }) {
     try {
       const action = await loginAuthRepository.verifyOtp({ challengeId: challenge.challengeId, code: normalized });
       if (action.outcome === "authenticated") {
-        setFeedback({ tone: "success", text: "شماره تأیید شد. حساب تو آماده است." });
-        window.location.assign(redirectTo);
+        setFeedback({ tone: "success", text: "شماره تأیید شد." });
+        window.location.assign(action.player.profile.public_username === null || (action.player.profile.public_username && !action.player.profile.display_name.trim()) ? "/dashboard/profile?setup=1&next=" + encodeURIComponent(redirectTo) : playerLoginDestination(action.player, redirectTo));
         return;
       }
       if (action.outcome === "expired" || action.outcome === "consumed") setDeadChallenge(true);
@@ -132,7 +133,7 @@ export function OtpRegisterPage({ redirectTo }: { redirectTo: string }) {
       try {
         const session = await loginAuthRepository.getSession();
         if (session.state === "authenticated") {
-          window.location.assign(redirectTo);
+          window.location.assign(session.player.profile.public_username === null || (session.player.profile.public_username && !session.player.profile.display_name.trim()) ? "/dashboard/profile?setup=1&next=" + encodeURIComponent(redirectTo) : playerLoginDestination(session.player, redirectTo));
           return;
         }
       } catch {
@@ -343,3 +344,4 @@ function Feature({ text }: { text: string }) {
     </div>
   );
 }
+

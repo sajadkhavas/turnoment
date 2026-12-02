@@ -42,3 +42,4 @@ export class ApiPublicPlayerProfileRepository implements PublicPlayerProfileRepo
     return { state: "published", profile };
   }
 }
+

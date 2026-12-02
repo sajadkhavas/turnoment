@@ -213,7 +213,7 @@ function toGameDetail(catalog: GameCatalogFixture): GameDetail | null {
     },
     centers,
     seo: {
-      title: `مسابقات ${summary.name} در ایران | تورنمنت حضوری | ایران مهر افزار`,
+      title: `مسابقات ${summary.name} در ایران | تورنمنت حضوری | تورنو مچ`,
       description: seoDescription,
     },
   });
@@ -230,3 +230,4 @@ export function canonicalGameSlug(identifier: string) {
   const catalog = gameCatalog(identifier);
   return catalog ? publicGameSlug(catalog.id) : null;
 }
+

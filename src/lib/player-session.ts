@@ -1,10 +1,13 @@
 import { getDataAdapterMode } from "./data-adapter";
+import { sessionAvatarPath } from "./player-avatar";
 export type PlayerSessionState = "authenticated" | "unauthenticated" | "session-expired";
 
 export interface PlayerSession {
   state: PlayerSessionState;
   playerId?: string;
   username?: string;
+  avatarUrl?: string;
+  needsProfileSetup?: boolean;
 }
 
 export interface PlayerSessionRepository {
@@ -32,6 +35,7 @@ class ApiPlayerSessionRepository implements PlayerSessionRepository {
     const response = await fetch(new URL("api/v1/auth/me/", baseUrl), {
       method: "GET",
       credentials: "include",
+      cache: "no-store",
       headers: { Accept: "application/json" },
     });
 
@@ -44,11 +48,14 @@ class ApiPlayerSessionRepository implements PlayerSessionRepository {
     }
 
     const payload = (await response.json()) as Record<string, unknown>;
+    const profile = payload.profile as { public_username?: string | null; display_name?: string; gamer_tag?: string } | undefined;
     const id = payload.id;
     const username = payload.username ?? payload.gamer_tag ?? payload.gamerTag;
 
     return {
       state: "authenticated",
+      needsProfileSetup: profile?.public_username === null || (typeof profile?.public_username === "string" && !profile.display_name?.trim()),
+      avatarUrl: sessionAvatarPath(payload.profile) ?? sessionAvatarPath(payload),
       playerId: typeof id === "string" || typeof id === "number" ? String(id) : undefined,
       username: typeof username === "string" ? username : undefined,
     };
@@ -59,3 +66,4 @@ export const playerSessionRepository: PlayerSessionRepository =
   getDataAdapterMode() === "api"
     ? new ApiPlayerSessionRepository()
     : new MockPlayerSessionRepository();
+

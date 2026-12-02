@@ -45,3 +45,4 @@ assert(
 );
 
 console.log("F08 OTP Account Onboarding contract checks passed.");
+

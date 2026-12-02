@@ -10,3 +10,4 @@ function selectChallengeHubRepository(): ChallengeHubRepository {
 }
 
 export const challengeHubRepository = selectChallengeHubRepository();
+

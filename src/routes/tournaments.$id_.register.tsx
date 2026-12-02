@@ -38,8 +38,8 @@ export const Route = createFileRoute("/tournaments/$id_/register")({
     meta: [
       {
         title: loaderData
-          ? `ثبت‌نام ${loaderData.registration.tournament.title} | ایران مهر افزار`
-          : "ثبت‌نام مسابقه | ایران مهر افزار",
+          ? `ثبت‌نام ${loaderData.registration.tournament.title} | تورنو مچ`
+          : "ثبت‌نام مسابقه | تورنو مچ",
       },
       { name: "robots", content: "noindex,nofollow" },
     ],

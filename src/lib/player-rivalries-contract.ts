@@ -186,3 +186,4 @@ export type PlayerRivalriesLoadResult = z.infer<typeof playerRivalriesLoadResult
 export interface PlayerRivalriesRepository {
   getRivalries(query: PlayerRivalriesQuery): Promise<PlayerRivalriesLoadResult>;
 }
+

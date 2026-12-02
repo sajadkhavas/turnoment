@@ -1,3 +1,4 @@
+import { publicTournamentDate, publicTournamentTime, publicTournamentBracket, publicTournamentLabel } from "@/lib/public-tournament-presentation";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
@@ -40,8 +41,8 @@ export function TournamentDiscoveryCard({ t }: { t: TournamentSummary }) {
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2 text-[11px] text-muted-foreground">
-        <span className="rounded-lg border border-border bg-background/60 px-2.5 py-1.5">{t.format}</span>
-        <span className="rounded-lg border border-border bg-background/60 px-2.5 py-1.5">{t.bracket}</span>
+        <span className="rounded-lg border border-border bg-background/60 px-2.5 py-1.5">{publicTournamentLabel(t.format)}</span>
+        <span className="rounded-lg border border-border bg-background/60 px-2.5 py-1.5">{publicTournamentBracket(t.bracket)}</span>
       </div>
 
       <div className="mt-4 space-y-2.5 text-xs text-muted-foreground">
@@ -54,8 +55,8 @@ export function TournamentDiscoveryCard({ t }: { t: TournamentSummary }) {
           </span>
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4 text-primary" />{t.date}</span>
-          <span className="flex items-center gap-1.5 font-mono-num"><Clock className="h-4 w-4 text-primary" />{t.time}</span>
+          <span className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4 text-primary" />{publicTournamentDate(t.date)}</span>
+          <span className="flex items-center gap-1.5 font-mono-num"><Clock className="h-4 w-4 text-primary" />{publicTournamentTime(t.time)}</span>
           <span className="flex items-center gap-1.5"><Users className="h-4 w-4 text-primary" />{formatNumber(t.registered)} / {formatNumber(t.capacity)}</span>
         </div>
       </div>
@@ -81,7 +82,7 @@ export function TournamentDiscoveryCard({ t }: { t: TournamentSummary }) {
         </div>
         <div className="min-w-0 border-r border-border pr-3">
           <div className="flex items-center gap-1 text-[11px] text-muted-foreground"><Trophy className="h-3.5 w-3.5 text-warning" />جایزه ثابت</div>
-          <div className="mt-1 truncate font-mono-num text-sm font-black text-warning">{formatPrice(t.fixedPrize)}</div>
+          <div className="mt-1 truncate font-mono-num text-sm font-black text-warning">{t.fixedPrize === 0 ? "بدون جایزه نقدی" : formatPrice(t.fixedPrize)}</div>
         </div>
       </div>
 
@@ -116,8 +117,8 @@ export function FeaturedTournamentCard({ t }: { t: TournamentSummary }) {
           <h2 className="mt-2 text-2xl font-black md:text-3xl">{t.title}</h2>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
             <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4 text-primary" />{t.venue}{t.venueVerified && <BadgeCheck className="h-4 w-4 text-secondary" />} — {t.city}، {t.district}</span>
-            <span className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4 text-primary" />{t.date}</span>
-            <span className="flex items-center gap-1.5 font-mono-num"><Clock className="h-4 w-4 text-primary" />{t.time}</span>
+            <span className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4 text-primary" />{publicTournamentDate(t.date)}</span>
+            <span className="flex items-center gap-1.5 font-mono-num"><Clock className="h-4 w-4 text-primary" />{publicTournamentTime(t.time)}</span>
           </div>
           <div className="mt-5 max-w-xl">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
@@ -138,7 +139,7 @@ export function FeaturedTournamentCard({ t }: { t: TournamentSummary }) {
             </div>
             <div className="border-r border-border pr-3">
               <div className="text-[11px] text-muted-foreground">جایزه ثابت</div>
-              <div className="mt-1 font-mono-num text-sm font-black text-warning">{formatPrice(t.fixedPrize)}</div>
+              <div className="mt-1 font-mono-num text-sm font-black text-warning">{t.fixedPrize === 0 ? "بدون جایزه نقدی" : formatPrice(t.fixedPrize)}</div>
             </div>
           </div>
           <Link to="/tournaments/$id" params={{ id: t.slug }} className="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-bold text-primary-foreground">
@@ -164,3 +165,4 @@ export function TournamentCardSkeleton() {
     </div>
   );
 }
+

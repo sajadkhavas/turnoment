@@ -10,3 +10,4 @@ export function selectPlayerRankingRepository(): PlayerRankingRepository {
 }
 
 export const playerRankingRepository = selectPlayerRankingRepository();
+

@@ -33,7 +33,7 @@ export const Route = createFileRoute("/matches/$id_/result")({
   },
   head: () => ({
     meta: [
-      { title: "ثبت نتیجه Match — ایران مهر افزار" },
+      { title: "ثبت نتیجه Match — تورنو مچ" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

@@ -165,3 +165,4 @@ export class ApiChallengeHubRepository implements ChallengeHubRepository {
     return mutationFallback(response, await responseJson(response), "stale");
   }
 }
+

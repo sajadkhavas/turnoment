@@ -59,3 +59,4 @@ export function GamingCenterCard({ c }: { c: GamingCenterSummary }) {
     </article>
   );
 }
+

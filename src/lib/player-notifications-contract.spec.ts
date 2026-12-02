@@ -130,3 +130,4 @@ assert(
 );
 
 console.log("F10 Player Notifications contract checks passed.");
+

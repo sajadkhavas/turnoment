@@ -98,3 +98,4 @@ assert.equal(
 );
 
 console.log("Tournament detail and registration contract checks passed.");
+

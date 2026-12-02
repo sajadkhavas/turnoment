@@ -340,3 +340,4 @@ export class MockChallengeHubRepository implements ChallengeHubRepository {
     return action;
   }
 }
+

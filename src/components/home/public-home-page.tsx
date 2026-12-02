@@ -1,3 +1,5 @@
+import { SeasonArena } from "@/components/competitive/season-arena";
+import { publicTournamentLabel } from "@/lib/public-tournament-presentation";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import {
@@ -7,12 +9,9 @@ import {
   ChevronLeft,
   Clock3,
   MapPin,
-  Minus,
   RotateCcw,
   SearchCheck,
   Star,
-  TrendingDown,
-  TrendingUp,
   Trophy,
   Users,
 } from "lucide-react";
@@ -25,10 +24,12 @@ import {
   type PublicHomeShowdown,
   type PublicHomeTournament,
   type PublicHomeTournamentRegistrationState,
-  type PublicHomeTrend,
 } from "@/lib/public-home-contract";
 import { formatNumber, formatPrice } from "@/lib/format";
 
+import { HomeHighlightsSection } from "./home-highlights";
+import { PlayerRanking } from "./player-ranking";
+import type { HomeHighlights } from "@/lib/home-highlights";
 import { PublicHomeFinder } from "./public-home-finder";
 
 const sectionClass =
@@ -150,7 +151,7 @@ function SectionAction({
 
 function formatDateTime(value: string, timezone: string) {
   try {
-    return new Intl.DateTimeFormat("fa-IR", {
+    return new Intl.DateTimeFormat("fa-IR-u-ca-persian-nu-arabext", {
       dateStyle: "medium",
       timeStyle: "short",
       timeZone: timezone,
@@ -160,32 +161,6 @@ function formatDateTime(value: string, timezone: string) {
   }
 }
 
-function TrendIcon({ trend }: { trend: PublicHomeTrend }) {
-  if (trend === "up") {
-    return (
-      <TrendingUp
-        className="h-4 w-4 text-success"
-        aria-label="روند صعودی"
-      />
-    );
-  }
-
-  if (trend === "down") {
-    return (
-      <TrendingDown
-        className="h-4 w-4 text-destructive"
-        aria-label="روند نزولی"
-      />
-    );
-  }
-
-  return (
-    <Minus
-      className="h-4 w-4 text-muted-foreground"
-      aria-label="بدون تغییر"
-    />
-  );
-}
 
 function TournamentCard({
   tournament,
@@ -266,7 +241,7 @@ function TournamentCard({
             aria-hidden="true"
           />
 
-          {tournament.formatLabel}
+          {publicTournamentLabel(tournament.formatLabel)}
         </p>
       </div>
 
@@ -312,7 +287,7 @@ function TournamentCard({
           </dt>
 
           <dd className="mt-1 break-words font-mono-num text-xs font-bold text-warning sm:text-sm">
-            {formatPrice(tournament.fixedPrize)}
+            {tournament.fixedPrize === 0 ? "بدون جایزه نقدی" : formatPrice(tournament.fixedPrize)}
           </dd>
         </div>
       </dl>
@@ -340,7 +315,9 @@ function GamingCenterCard({
       <div className="relative aspect-[16/10] overflow-hidden bg-elevated">
         <img
           src={center.imageUrl}
-          alt={`نمای ${center.name}`}
+          alt={center.imageUrl === "/assets/tm-center-placeholder-v1.svg"
+            ? "تصویر واقعی مرکز هنوز ثبت نشده"
+            : `نمای ${center.name}`}
           loading="lazy"
           width={768}
           height={480}
@@ -351,6 +328,12 @@ function GamingCenterCard({
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent"
         />
+
+        {center.imageUrl === "/assets/tm-center-placeholder-v1.svg" && (
+          <span className="absolute inset-x-0 bottom-3 text-center text-xs text-muted-foreground">
+            تصویر مرکز هنوز ثبت نشده
+          </span>
+        )}
 
         {center.verified && (
           <span className="absolute start-3 top-3 inline-flex items-center gap-1 rounded-full border border-secondary/30 bg-background/85 px-2.5 py-1 text-[10px] font-bold text-secondary backdrop-blur-xl sm:text-[11px]">
@@ -444,14 +427,14 @@ function Showdown({
       params={{
         id: showdown.tournamentSlug,
       }}
-      className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-primary px-6 text-sm font-black text-primary-foreground transition-all hover:shadow-[0_12px_35px_rgba(124,58,237,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-auto"
+      className="inline-flex min-h-11 w-full min-w-0 items-center justify-center sm:min-h-12 rounded-xl bg-primary px-2 text-xs sm:px-6 sm:text-sm font-black text-primary-foreground transition-all hover:shadow-[0_12px_35px_rgba(124,58,237,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-auto"
     >
       مشاهده رقابت
     </Link>
   ) : (
     <Link
       to="/tournaments"
-      className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-primary px-6 text-sm font-black text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-auto"
+      className="inline-flex min-h-11 w-full min-w-0 items-center justify-center sm:min-h-12 rounded-xl bg-primary px-2 text-xs sm:px-6 sm:text-sm font-black text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-auto"
     >
       مشاهده مسابقات
     </Link>
@@ -459,8 +442,8 @@ function Showdown({
 
   return (
     <section
-      className={`${sectionClass} py-10 sm:py-14 lg:py-16`}
-      aria-labelledby="home-showdown-title"
+      className={`${sectionClass} py-5 sm:py-10 lg:py-14`}
+      aria-labelledby="home-showdown-title" data-home-real-showdown="true"
     >
       <div className="relative overflow-hidden rounded-3xl border border-primary/25 bg-card/80 p-5 shadow-[0_25px_80px_rgba(0,0,0,0.2)] sm:p-8 lg:p-10">
         <div
@@ -495,9 +478,9 @@ function Showdown({
           </p>
         </div>
 
-        <div className="relative mt-8 grid grid-cols-1 items-center gap-4 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-5 lg:gap-10">
-          <div className="min-w-0 rounded-2xl border border-white/5 bg-background/30 p-4 text-center sm:border-0 sm:bg-transparent sm:p-0 sm:text-start">
-            <p className="break-words text-lg font-black sm:text-xl">
+        <div className="relative mt-4 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:mt-8 sm:gap-5 lg:gap-10">
+          <div className="min-w-0 rounded-2xl border border-white/5 bg-background/30 p-2 text-center sm:border-0 sm:bg-transparent sm:p-0 sm:text-start">
+            <p className="break-words text-xs font-black sm:text-xl">
               {showdown.playerA.gamerTag}
             </p>
 
@@ -518,12 +501,12 @@ function Showdown({
             )}
           </div>
 
-          <div className="mx-auto grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-primary/40 bg-primary/10 text-xs font-black text-primary shadow-[0_0_35px_rgba(124,58,237,0.16)] sm:h-16 sm:w-16">
+          <div className="mx-auto grid h-9 w-9 shrink-0 place-items-center rounded-2xl border border-primary/40 bg-primary/10 text-xs font-black text-primary shadow-[0_0_35px_rgba(124,58,237,0.16)] sm:h-16 sm:w-16">
             VS
           </div>
 
-          <div className="min-w-0 rounded-2xl border border-white/5 bg-background/30 p-4 text-center sm:border-0 sm:bg-transparent sm:p-0 sm:text-end">
-            <p className="break-words text-lg font-black sm:text-xl">
+          <div className="min-w-0 rounded-2xl border border-white/5 bg-background/30 p-2 text-center sm:border-0 sm:bg-transparent sm:p-0 sm:text-end">
+            <p className="break-words text-xs font-black sm:text-xl">
               {showdown.playerB.gamerTag}
             </p>
 
@@ -576,9 +559,18 @@ function Showdown({
 
 export function PublicHomePage({
   data,
+  highlights,
 }: {
   data: PublicHomePageData;
+  highlights?: HomeHighlights;
 }) {
+  const games = highlights?.games.length
+    ? highlights.games
+    : data.finder.games.slice(0, 12).map((game) => ({
+        ...game,
+        imageUrl: data.popularGames.find((item) => item.gameId === game.gameId)?.imageUrl ?? null,
+      }));
+  const leaders = highlights?.leaders ?? [];
   return (
     <TournamentLayout>
       {/* Hero */}
@@ -611,7 +603,7 @@ export function PublicHomePage({
           className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-background to-transparent"
         />
 
-        <div className={`${sectionClass} py-12 sm:py-16 md:py-20 lg:py-24 xl:py-28`}>
+        <div className={`${sectionClass} py-6 sm:py-12 md:py-16 lg:py-24 xl:py-28`}>
           <div className="max-w-5xl">
             <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-secondary/35 bg-secondary/10 px-3 py-1.5 text-[10px] font-bold leading-5 text-secondary backdrop-blur sm:text-xs">
               <span
@@ -626,7 +618,7 @@ export function PublicHomePage({
 
             <h1
               id="home-title"
-              className="mt-5 max-w-4xl text-[clamp(2rem,7vw,4.65rem)] font-black leading-[1.13] tracking-tight text-foreground"
+              className="mt-3 max-w-4xl text-[clamp(1.65rem,7vw,4.65rem)] sm:mt-5 font-black leading-[1.13] tracking-tight text-foreground"
             >
               مسابقات گیمینگ حضوری
               <span className="mt-1 block bg-gradient-to-l from-primary via-secondary to-primary bg-clip-text text-transparent sm:mt-2">
@@ -634,16 +626,16 @@ export function PublicHomePage({
               </span>
             </h1>
 
-            <p className="mt-5 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8 lg:text-[17px]">
+            <p className="mt-3 max-w-2xl text-xs leading-6 sm:mt-5 text-muted-foreground sm:text-base sm:leading-8 lg:text-[17px]">
               بازی، شهر و زمان را انتخاب کن؛ مسابقات گیم‌نت‌ها را
               مقایسه کن و برای دیدن جزئیات هر رقابت مستقیم وارد
               صفحه همان مسابقه شو.
             </p>
 
-            <div className="mt-7 grid gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
+            <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-7 sm:flex sm:flex-wrap sm:gap-3">
               <Link
                 to="/tournaments"
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-primary to-secondary px-6 text-sm font-black text-white shadow-[0_12px_35px_rgba(124,58,237,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_45px_rgba(124,58,237,0.36)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-auto"
+                className="inline-flex min-h-11 w-full min-w-0 items-center justify-center sm:min-h-12 gap-2 rounded-xl bg-gradient-to-l from-primary to-secondary px-2 text-xs sm:px-6 sm:text-sm font-black text-white shadow-[0_12px_35px_rgba(124,58,237,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_45px_rgba(124,58,237,0.36)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-auto"
               >
                 مشاهده مسابقات
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -651,14 +643,14 @@ export function PublicHomePage({
 
               <Link
                 to="/host"
-                className="inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-white/10 bg-background/50 px-6 text-sm font-black text-foreground backdrop-blur-xl transition-all hover:border-primary/40 hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-auto"
+                className="inline-flex min-h-11 w-full min-w-0 items-center justify-center sm:min-h-12 rounded-xl border border-white/10 bg-background/50 px-2 text-xs sm:px-6 sm:text-sm font-black text-foreground backdrop-blur-xl transition-all hover:border-primary/40 hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-auto"
               >
                 برای میزبانی مسابقه
               </Link>
             </div>
 
             {data.stats && (
-              <dl className="mt-8 grid max-w-2xl grid-cols-3 gap-2 sm:mt-9 sm:gap-3">
+              <dl className="mt-4 grid max-w-2xl grid-cols-3 gap-2 sm:mt-9 sm:gap-3">
                 <div className="min-w-0 rounded-2xl border border-white/10 bg-background/45 p-2.5 text-center backdrop-blur-xl sm:p-4 sm:text-start">
                   <dt className="text-[9px] leading-4 text-muted-foreground sm:text-xs">
                     مرکز فعال
@@ -693,12 +685,17 @@ export function PublicHomePage({
               </dl>
             )}
 
-            <div className="mt-7 max-w-5xl sm:mt-9">
+            <div className="mt-4 max-w-5xl sm:mt-9">
               <PublicHomeFinder finder={data.finder} />
             </div>
           </div>
         </div>
       </section>
+
+      {(games.length > 0 || leaders.length > 0) && <HomeHighlightsSection data={{ games, leaders }} />}
+
+      <SeasonArena home />
+      <PlayerRanking />
 
       {/* Benefits */}
       <section
@@ -706,7 +703,7 @@ export function PublicHomePage({
         aria-label="مزیت‌های مسیر کشف مسابقه"
       >
         <div
-          className={`${sectionClass} grid gap-3 py-10 sm:grid-cols-2 sm:gap-4 sm:py-12 lg:grid-cols-4`}
+          className={`${sectionClass} grid grid-cols-2 gap-2 py-5 sm:grid-cols-2 sm:gap-4 sm:py-12 lg:grid-cols-4`}
         >
           {benefits.map(
             ({
@@ -716,7 +713,7 @@ export function PublicHomePage({
             }) => (
               <article
                 key={title}
-                className="group rounded-2xl border border-white/10 bg-card/60 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:bg-card sm:p-5"
+                className="group rounded-2xl border border-white/10 bg-card/60 p-3 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:bg-card sm:p-5"
               >
                 <span
                   className="grid h-10 w-10 place-items-center rounded-xl border border-primary/20 bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11"
@@ -725,7 +722,7 @@ export function PublicHomePage({
                   <Icon className="h-5 w-5" />
                 </span>
 
-                <h2 className="mt-4 text-sm font-black leading-6">
+                <h2 className="mt-2 text-xs font-black leading-5 sm:mt-4 sm:text-sm">
                   {title}
                 </h2>
 
@@ -738,84 +735,13 @@ export function PublicHomePage({
         </div>
       </section>
 
-      {/* Popular games */}
-      {data.popularGames.length > 0 && (
-        <section
-          className={`${sectionClass} py-10 sm:py-14 lg:py-16`}
-          aria-labelledby="popular-games-title"
-        >
-          <SectionHeading
-            title="مسابقه را از بازی موردعلاقه‌ات پیدا کن"
-            description="بازی را انتخاب کن تا مستقیماً مسابقات مرتبط با همان عنوان را ببینی."
-            action={
-              <SectionAction to="/games">
-                همه بازی‌ها
-              </SectionAction>
-            }
-          />
-
-          <div
-            id="popular-games-title"
-            className="sr-only"
-          >
-            بازی‌های دارای مسابقه
-          </div>
-
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
-            {data.popularGames.map((game) => (
-              <Link
-                key={game.gameId}
-                to="/tournaments"
-                search={{
-                  game: game.gameId,
-                }}
-                className="group min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-card shadow-[0_10px_35px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:rounded-3xl"
-              >
-                <div className="relative aspect-[4/5] overflow-hidden bg-elevated">
-                  <img
-                    src={game.imageUrl}
-                    alt={`مسابقات ${game.name}`}
-                    loading="lazy"
-                    width={480}
-                    height={600}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent"
-                  />
-
-                  <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
-                    <h3 className="truncate text-xs font-black sm:text-sm">
-                      {game.name}
-                    </h3>
-
-                    <p className="mt-0.5 truncate text-[10px] text-muted-foreground sm:text-[11px]">
-                      {game.platformLabel}
-                    </p>
-
-                    <p className="mt-1 text-[10px] font-bold text-secondary sm:text-[11px]">
-                      {formatNumber(
-                        game.activeTournamentCount,
-                      )}{" "}
-                      مسابقه فعال
-                    </p>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
       {/* Featured tournaments */}
       {data.featuredTournaments.length > 0 && (
         <section
           className="border-y border-white/10 bg-surface/25"
           aria-labelledby="featured-tournaments-title"
         >
-          <div className={`${sectionClass} py-10 sm:py-14 lg:py-16`}>
+          <div className={`${sectionClass} py-5 sm:py-10 lg:py-14`}>
             <SectionHeading
               title="مسابقات پیش‌رو"
               description="رقابت‌های فعلی را ببین و برای ظرفیت، زمان و شرایط کامل وارد صفحه همان مسابقه شو."
@@ -833,7 +759,7 @@ export function PublicHomePage({
               مسابقات منتخب پیش‌رو
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid min-w-0 grid-flow-col auto-cols-[85%] gap-2 overflow-x-auto pb-2 md:grid-flow-row md:auto-cols-auto md:grid-cols-2 md:gap-4 md:overflow-visible xl:grid-cols-3">
               {data.featuredTournaments.map(
                 (item) => (
                   <TournamentCard
@@ -854,7 +780,7 @@ export function PublicHomePage({
       {/* Gaming centers */}
       {data.featuredGamingCenters.length > 0 && (
         <section
-          className={`${sectionClass} py-10 sm:py-14 lg:py-16`}
+          className={`${sectionClass} py-5 sm:py-10 lg:py-14`}
           aria-labelledby="featured-centers-title"
         >
           <SectionHeading
@@ -874,7 +800,7 @@ export function PublicHomePage({
             مراکز میزبان منتخب
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid min-w-0 grid-flow-col auto-cols-[85%] gap-2 overflow-x-auto pb-2 md:grid-flow-row md:auto-cols-auto md:grid-cols-2 md:gap-4 md:overflow-visible xl:grid-cols-3">
             {data.featuredGamingCenters.map(
               (item) => (
                 <GamingCenterCard
@@ -887,85 +813,9 @@ export function PublicHomePage({
         </section>
       )}
 
-      {/* Ranking */}
-      {data.rankingPreview &&
-        data.rankingPreview.entries.length > 0 && (
-          <section
-            className="border-y border-white/10 bg-surface/25"
-            aria-labelledby="ranking-preview-title"
-          >
-            <div className={`${sectionClass} py-10 sm:py-14 lg:py-16`}>
-              <SectionHeading
-                title={`نگاهی به رتبه‌بندی ${data.rankingPreview.game.name}`}
-                description="پیش‌نمایشی از رتبه‌بندی ثبت‌شده بازیکنان؛ برای جدول کامل وارد صفحه رتبه‌بندی شو."
-                action={
-                  <SectionAction to="/ranking">
-                    رتبه‌بندی کامل
-                  </SectionAction>
-                }
-              />
-
-              <div
-                id="ranking-preview-title"
-                className="sr-only"
-              >
-                پیش‌نمایش رتبه‌بندی بازیکنان
-              </div>
-
-              <div className="overflow-hidden rounded-2xl border border-white/10 bg-card/70 shadow-[0_15px_45px_rgba(0,0,0,0.12)] sm:rounded-3xl">
-                <ul className="divide-y divide-white/5">
-                  {data.rankingPreview.entries.map(
-                    (entry) => (
-                      <li
-                        key={entry.player.playerId}
-                        className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2.5 p-3.5 transition-colors hover:bg-white/[0.025] sm:gap-3 sm:p-4 md:grid-cols-[auto_minmax(0,1fr)_auto_auto_auto] md:px-5"
-                      >
-                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary/10 font-mono-num text-sm font-black text-primary">
-                          {formatNumber(entry.rank)}
-                        </span>
-
-                        <div className="min-w-0">
-                          <p className="truncate text-xs font-black sm:text-sm">
-                            {entry.player.gamerTag}
-                          </p>
-
-                          {entry.city && (
-                            <p className="mt-1 truncate text-[10px] text-muted-foreground sm:text-xs">
-                              {entry.city}
-                            </p>
-                          )}
-                        </div>
-
-                        <div className="flex shrink-0 items-center gap-1.5">
-                          <span className="font-mono-num text-xs font-black text-secondary sm:text-sm">
-                            {formatNumber(entry.rating)}
-                          </span>
-
-                          <TrendIcon trend={entry.trend} />
-                        </div>
-
-                        <span className="hidden whitespace-nowrap text-xs text-muted-foreground md:block">
-                          {formatNumber(
-                            entry.finalizedMatches,
-                          )}{" "}
-                          Match نهایی
-                        </span>
-
-                        <span className="hidden whitespace-nowrap text-xs text-muted-foreground md:block">
-                          {formatNumber(entry.wins)} برد
-                        </span>
-                      </li>
-                    ),
-                  )}
-                </ul>
-              </div>
-            </div>
-          </section>
-        )}
-
       {/* How it works */}
       <section
-        className={`${sectionClass} py-10 sm:py-14 lg:py-16`}
+        className={`${sectionClass} py-5 sm:py-10 lg:py-14`}
         aria-labelledby="how-it-works-title"
       >
         <SectionHeading
@@ -975,12 +825,12 @@ export function PublicHomePage({
 
         <ol
           id="how-it-works-title"
-          className="grid gap-3 md:grid-cols-3 md:gap-4"
+          className="grid min-w-0 grid-flow-col auto-cols-[72%] gap-2 overflow-x-auto pb-2 md:grid-flow-row md:auto-cols-auto md:grid-cols-3 md:gap-4"
         >
           {steps.map((step, index) => (
             <li
               key={step.title}
-              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-card/70 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 sm:rounded-3xl sm:p-6"
+              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-card/70 p-3 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 sm:rounded-3xl sm:p-6"
             >
               <div
                 aria-hidden="true"
@@ -991,7 +841,7 @@ export function PublicHomePage({
                 {formatNumber(index + 1)}
               </span>
 
-              <h3 className="relative mt-4 text-sm font-black leading-6 sm:text-base">
+              <h3 className="relative mt-2 text-xs font-black leading-5 sm:mt-4 sm:text-sm sm:text-base">
                 {step.title}
               </h3>
 
@@ -1004,8 +854,8 @@ export function PublicHomePage({
       </section>
 
       {/* Final CTA */}
-      <section className={`${sectionClass} pb-12 pt-1 sm:pb-16 lg:pb-20`}>
-        <div className="relative overflow-hidden rounded-3xl border border-primary/25 bg-card px-5 py-10 text-center shadow-[0_25px_80px_rgba(0,0,0,0.18)] sm:px-8 sm:py-14 lg:px-12 lg:py-16">
+      <section className={`${sectionClass} pb-6 pt-1 sm:pb-12 lg:pb-20`}>
+        <div className="relative overflow-hidden rounded-3xl border border-primary/25 bg-card px-3 py-5 text-center shadow-[0_25px_80px_rgba(0,0,0,0.18)] sm:px-8 sm:py-14 lg:px-12 lg:py-16">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -bottom-28 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-secondary/15 blur-[70px]"
@@ -1029,10 +879,10 @@ export function PublicHomePage({
             میزبان داری، مسیر میزبانی و انتشار مسابقه را ببین.
           </p>
 
-          <div className="relative mx-auto mt-7 grid max-w-md gap-2.5 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center sm:gap-3">
+          <div className="relative mx-auto mt-4 grid max-w-md grid-cols-2 gap-2 sm:mt-7 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center sm:gap-3">
             <Link
               to="/tournaments"
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-primary to-secondary px-6 text-sm font-black text-white shadow-[0_12px_35px_rgba(124,58,237,0.24)] transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-auto"
+              className="inline-flex min-h-11 w-full min-w-0 items-center justify-center sm:min-h-12 gap-2 rounded-xl bg-gradient-to-l from-primary to-secondary px-2 text-xs sm:px-6 sm:text-sm font-black text-white shadow-[0_12px_35px_rgba(124,58,237,0.24)] transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-auto"
             >
               مشاهده مسابقات
 
@@ -1044,7 +894,7 @@ export function PublicHomePage({
 
             <Link
               to="/host"
-              className="inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-white/10 bg-surface/70 px-6 text-sm font-black transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-auto"
+              className="inline-flex min-h-11 w-full min-w-0 items-center justify-center sm:min-h-12 rounded-xl border border-white/10 bg-surface/70 px-2 text-xs sm:px-6 sm:text-sm font-black transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-auto"
             >
               مسیر میزبانی
             </Link>

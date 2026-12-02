@@ -173,7 +173,7 @@ const centers: GamingCenterDetailData[] = [
     city: { cityId: "karaj", slug: "karaj", name: "کرج" },
     district: "گوهردشت",
     summary: "مرکز گیمینگ در گوهردشت کرج برای بازیکنانی که می‌خواهند رویدادهای محلی و رقابت حضوری را دنبال کنند.",
-    description: "Gohardasht Play در فهرست عمومی مراکز Turnoment حضور دارد. در این صفحه می‌توانی امکاناتی را که برای مراجعه عمومی منتشر شده و مسابقات پیش‌روی مرکز را بررسی کنی.",
+    description: "Gohardasht Play در فهرست عمومی مراکز تورنو مچ حضور دارد. در این صفحه می‌توانی امکاناتی را که برای مراجعه عمومی منتشر شده و مسابقات پیش‌روی مرکز را بررسی کنی.",
     equipmentLabels: ["PS5", "PC گیمینگ"],
     coverImage: null,
     galleryImages: [],
@@ -206,3 +206,4 @@ export class MockGamingCenterDetailRepository implements GamingCenterDetailRepos
     return getGamingCenterDetailFixture(publicId);
   }
 }
+

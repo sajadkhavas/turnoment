@@ -193,3 +193,4 @@ export function GameCatalogErrorState({ onRetry }: { onRetry: () => void }) {
     </TournamentLayout>
   );
 }
+

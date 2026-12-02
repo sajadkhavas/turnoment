@@ -98,3 +98,4 @@ export class ApiResultSubmissionRepository implements ResultSubmissionRepository
     throw new ResultSubmissionHttpError(response.status);
   }
 }
+

@@ -65,3 +65,4 @@ const privateLeak = { ...getPublicHomeFixture(), phone: "09120000000" };
 assert.equal(publicHomePageSchema.safeParse(privateLeak).success, false);
 
 console.log("public-home contract checks passed");
+

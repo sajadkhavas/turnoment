@@ -27,8 +27,6 @@ export function resolveDataAdapterMode(
 }
 
 export function getDataAdapterMode(): DataAdapterMode {
-  return resolveDataAdapterMode(
-    import.meta.env.VITE_DATA_ADAPTER,
-    import.meta.env.PROD,
-  );
+  return resolveDataAdapterMode(import.meta.env.VITE_DATA_ADAPTER, import.meta.env.PROD);
 }
+

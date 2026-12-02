@@ -6,3 +6,4 @@ export const myTournamentsRepository: MyTournamentsRepository =
   getDataAdapterMode() === "api"
     ? new ApiMyTournamentsRepository()
     : new MockMyTournamentsRepository();
+

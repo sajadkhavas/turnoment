@@ -28,3 +28,4 @@ export class ApiGameCatalogRepository implements GameCatalogRepository {
     return gameCatalogPageSchema.parse(await response.json());
   }
 }
+

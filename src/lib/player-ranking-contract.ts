@@ -263,3 +263,4 @@ export type PlayerRankingPageData = z.infer<typeof playerRankingPageSchema>;
 export interface PlayerRankingRepository {
   getRanking(query: PlayerRankingQuery): Promise<PlayerRankingPageData>;
 }
+

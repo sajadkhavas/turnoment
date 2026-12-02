@@ -1,3 +1,5 @@
+import { RatingWithTier } from "@/components/competitive/rank-emblem";
+import { PlayerSearch } from "./player-search";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
@@ -96,13 +98,15 @@ export function PlayerRankingPage({
           <div className="container mx-auto px-4 py-10 md:py-14">
             <p className="text-sm font-bold text-warning">جدول رقابت بازیکنان</p>
             <h1 id="ranking-title" className="mt-2 max-w-3xl text-3xl font-black tracking-tight md:text-4xl">
-              رتبه‌بندی بازیکنان مسابقات Turnoment
+              رتبه‌بندی بازیکنان مسابقات تورنو مچ
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">
               بازیکنان را بر اساس بازی، نوع امتیاز و فصل مقایسه کن و از جدول رتبه‌بندی به پروفایل هر بازیکن برو.
             </p>
           </div>
         </section>
+
+        <PlayerSearch />
 
         <section className="container mx-auto px-4 py-8 md:py-10" aria-labelledby="ranking-table-title">
           <div className="rounded-3xl border border-border bg-card p-4 md:p-6">
@@ -211,7 +215,7 @@ export function PlayerRankingPage({
                           <div className="mt-1 text-xs text-muted-foreground">@{player.username}</div>
                         </td>
                         <td className="px-4 py-4 text-muted-foreground">{player.city.name}</td>
-                        <td className="px-4 py-4 font-mono-num text-base font-black text-secondary">{formatNumber(player.rating)}</td>
+                        <td className="px-4 py-4 font-mono-num text-base font-black text-secondary"><RatingWithTier rating={player.rating} played={player.played}>{formatNumber(player.rating)}</RatingWithTier></td>
                         <td className="px-4 py-4"><MatchRecord player={player} /></td>
                         <td className="px-4 py-4"><Movement player={player} /></td>
                       </tr>
@@ -241,7 +245,7 @@ export function PlayerRankingPage({
                     <div className="mt-4 grid grid-cols-2 gap-2">
                       <div className="rounded-xl bg-background/70 p-3">
                         <div className="text-[11px] text-muted-foreground">{currentRatingLabel}</div>
-                        <div className="mt-1 font-mono-num text-base font-black text-secondary">{formatNumber(player.rating)}</div>
+                        <div className="mt-1 font-mono-num text-base font-black text-secondary"><RatingWithTier rating={player.rating} played={player.played}>{formatNumber(player.rating)}</RatingWithTier></div>
                       </div>
                       <div className="rounded-xl bg-background/70 p-3">
                         <div className="text-[11px] text-muted-foreground">مسابقات ثبت‌شده</div>
@@ -354,6 +358,7 @@ export function PlayerRankingErrorState({ onRetry }: { onRetry: () => void }) {
   return (
     <TournamentLayout pageOwnsMain>
       <main className="container mx-auto px-4 py-20 text-center">
+        <PlayerSearch />
         <Trophy className="mx-auto h-9 w-9 text-primary" aria-hidden="true" />
         <h1 className="mt-4 text-2xl font-black">رتبه‌بندی در دسترس نیست</h1>
         <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-muted-foreground">
@@ -371,3 +376,4 @@ export function PlayerRankingErrorState({ onRetry }: { onRetry: () => void }) {
     </TournamentLayout>
   );
 }
+

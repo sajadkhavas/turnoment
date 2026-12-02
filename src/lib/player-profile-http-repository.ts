@@ -128,7 +128,7 @@ export class ApiPlayerProfileRepository implements PlayerProfileRepository {
         "Content-Type": "application/json",
         "X-CSRFToken": csrfToken,
       },
-      body: JSON.stringify(parsed),
+      body: JSON.stringify({ ...parsed, publish_on_completion: true }),
     });
     const payload = await responseJson(response);
 
@@ -170,3 +170,4 @@ export class ApiPlayerProfileRepository implements PlayerProfileRepository {
     throw new PlayerProfileHttpError(response.status, "ذخیره تغییرات پروفایل انجام نشد.");
   }
 }
+

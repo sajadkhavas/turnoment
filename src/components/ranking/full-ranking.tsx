@@ -486,3 +486,4 @@ export function FullRanking() {
 }
 
 export { HowItWorks as RankingHowItWorks };
+

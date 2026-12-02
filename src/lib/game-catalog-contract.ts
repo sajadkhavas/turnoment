@@ -70,3 +70,4 @@ export type GameCatalogPageData = z.infer<typeof gameCatalogPageSchema>;
 export interface GameCatalogRepository {
   getCatalog(): Promise<GameCatalogPageData>;
 }
+

@@ -26,3 +26,4 @@ export class ApiHostApplicationRepository implements HostApplicationRepository {
     }
   }
 }
+

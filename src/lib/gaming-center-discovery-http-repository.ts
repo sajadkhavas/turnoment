@@ -32,3 +32,4 @@ export class ApiGamingCenterDiscoveryRepository implements GamingCenterDiscovery
     return gamingCenterDiscoveryPageSchema.parse(await response.json());
   }
 }
+

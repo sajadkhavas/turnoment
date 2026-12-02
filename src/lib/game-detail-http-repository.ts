@@ -29,3 +29,4 @@ export class ApiGameDetailRepository implements GameDetailRepository {
     return gameDetailSchema.parse(await response.json());
   }
 }
+

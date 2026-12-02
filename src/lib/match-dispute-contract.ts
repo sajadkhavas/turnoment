@@ -266,3 +266,4 @@ export function validateEvidenceFile(page: MatchDisputePageData, file: File | nu
   if (!policy.allowedMimeTypes.includes(file.type as z.infer<typeof evidenceMimeSchema>)) return "فرمت این تصویر در فهرست مجاز نیست.";
   return null;
 }
+

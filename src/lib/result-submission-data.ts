@@ -145,3 +145,4 @@ export class MockResultSubmissionRepository implements ResultSubmissionRepositor
     };
   }
 }
+

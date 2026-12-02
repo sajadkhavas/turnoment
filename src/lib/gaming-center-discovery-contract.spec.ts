@@ -73,3 +73,4 @@ wrongPages.pagination.totalPages = 3;
 assert.equal(gamingCenterDiscoveryPageSchema.safeParse(wrongPages).success, false);
 
 console.log("gaming-center-discovery contract checks passed");
+

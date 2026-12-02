@@ -10,3 +10,4 @@ export function selectPublicPlayerProfileRepository(): PublicPlayerProfileReposi
 }
 
 export const publicPlayerProfileRepository = selectPublicPlayerProfileRepository();
+

@@ -102,3 +102,4 @@ export type GameRanking = z.infer<typeof gameRankingSchema>;
 export type GameCenterSummary = z.infer<typeof gameCenterSummarySchema>;
 export type GameCompetitiveFormat = z.infer<typeof gameCompetitiveFormatSchema>;
 export type GameDetail = z.infer<typeof gameDetailSchema>;
+

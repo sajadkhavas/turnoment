@@ -7,3 +7,4 @@ export const playerTeamsRepository: PlayerTeamsRepository =
   getDataAdapterMode() === "api"
     ? new ApiPlayerTeamsRepository()
     : new MockPlayerTeamsRepository();
+

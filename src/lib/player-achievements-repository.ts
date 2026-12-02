@@ -7,3 +7,4 @@ export const playerAchievementsRepository: PlayerAchievementsRepository =
   getDataAdapterMode() === "api"
     ? new ApiPlayerAchievementsRepository()
     : new MockPlayerAchievementsRepository();
+

@@ -10,3 +10,4 @@ export function formatPrice(toman: number): string {
 export function formatNumber(n: number): string {
   return toPersianDigits(n.toLocaleString("en-US"));
 }
+

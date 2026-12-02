@@ -131,3 +131,4 @@ export function RulesPage({ document }: { document: RulesPageDocument }) {
     </main>
   );
 }
+

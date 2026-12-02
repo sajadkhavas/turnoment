@@ -10,3 +10,4 @@ export function selectTournamentDiscoveryRepository(): TournamentDiscoveryReposi
 }
 
 export const tournamentDiscoveryRepository = selectTournamentDiscoveryRepository();
+

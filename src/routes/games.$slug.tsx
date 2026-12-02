@@ -25,7 +25,7 @@ export const Route = createFileRoute("/games/$slug")({
     if (!loaderData) {
       return {
         meta: [
-          { title: "بازی پیدا نشد | ایران مهر افزار" },
+          { title: "بازی پیدا نشد | تورنو مچ" },
           { name: "robots", content: "noindex,nofollow" },
         ],
       };

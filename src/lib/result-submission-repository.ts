@@ -7,3 +7,4 @@ export const resultSubmissionRepository: ResultSubmissionRepository =
   getDataAdapterMode() === "api"
     ? new ApiResultSubmissionRepository()
     : new MockResultSubmissionRepository();
+

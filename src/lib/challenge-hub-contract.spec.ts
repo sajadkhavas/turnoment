@@ -138,3 +138,4 @@ if (finalProjection.state === "authenticated") {
 }
 
 console.log("challenge-hub contract checks passed");
+

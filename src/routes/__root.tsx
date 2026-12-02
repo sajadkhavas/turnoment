@@ -27,7 +27,7 @@ function NotFoundComponent() {
         <h1 className="mt-4 text-xl font-bold">صفحه‌ای پیدا نشد</h1>
 
         <p className="mt-2 text-sm text-muted-foreground">
-          این آدرس در Turnoment وجود ندارد یا دیگر بخشی از پلتفرم مسابقات نیست.
+          این آدرس در تورنو مچ وجود ندارد یا دیگر بخشی از پلتفرم مسابقات نیست.
         </p>
 
         <Link
@@ -101,16 +101,16 @@ export const Route = createRootRouteWithContext<{
         content: "#12003f",
       },
       {
-        title: "Turnoment — مسابقات حضوری گیمینگ",
+        title: "تورنو مچ | Tournomatch — مسابقات حضوری گیمینگ",
       },
       {
         name: "description",
         content:
-          "Turnoment برای پیدا کردن مسابقات حضوری گیمینگ، بررسی مراکز میزبان و دنبال کردن رقابت و رتبه‌بندی بازیکنان است.",
+          "تورنو مچ برای پیدا کردن مسابقات حضوری گیمینگ، بررسی مراکز میزبان و دنبال کردن رقابت و رتبه‌بندی بازیکنان است.",
       },
       {
         property: "og:title",
-        content: "Turnoment",
+        content: "تورنو مچ",
       },
       {
         property: "og:description",
@@ -123,7 +123,7 @@ export const Route = createRootRouteWithContext<{
       },
       {
         property: "og:site_name",
-        content: "Turnoment",
+        content: "تورنو مچ",
       },
       {
         name: "twitter:card",
@@ -139,7 +139,7 @@ export const Route = createRootRouteWithContext<{
       },
       {
         name: "apple-mobile-web-app-title",
-        content: "Turnoment",
+        content: "تورنو مچ",
       },
       {
         name: "mobile-web-app-capable",
@@ -154,21 +154,22 @@ export const Route = createRootRouteWithContext<{
       },
       {
         rel: "icon",
-        href: "/favicon.ico",
+        href: "/favicon.ico?v=trophy",
         sizes: "any",
       },
       {
         rel: "icon",
         type: "image/png",
         sizes: "32x32",
-        href: "/favicon-32x32.png",
+        href: "/favicon-32x32.png?v=trophy",
       },
       {
         rel: "icon",
         type: "image/png",
         sizes: "16x16",
-        href: "/favicon-16x16.png",
+        href: "/favicon-16x16.png?v=trophy",
       },
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       {
         rel: "apple-touch-icon",
         sizes: "180x180",
@@ -221,7 +222,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
-  useLenis();
+  // Native scrolling keeps the organizer workspace and dialogs responsive.
 
   return (
     <QueryClientProvider client={queryClient}>

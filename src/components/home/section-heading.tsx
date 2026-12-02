@@ -11,3 +11,4 @@ export function SectionHeading({ title, subtitle, action }: { title: string; sub
     </div>
   );
 }
+

@@ -120,3 +120,4 @@ export interface PlayerProfileRepository {
   getProfile(): Promise<PlayerProfileLoadResult>;
   updateProfile(command: PlayerProfileUpdateCommand): Promise<UpdatePlayerProfileAction>;
 }
+

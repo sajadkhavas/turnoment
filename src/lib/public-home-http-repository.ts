@@ -23,3 +23,4 @@ export class ApiPublicHomeRepository implements PublicHomeRepository {
     return publicHomePageSchema.parse(await response.json());
   }
 }
+

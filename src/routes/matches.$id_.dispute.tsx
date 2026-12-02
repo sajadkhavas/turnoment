@@ -29,7 +29,7 @@ export const Route = createFileRoute("/matches/$id_/dispute")({
   },
   head: () => ({
     meta: [
-      { title: "اعتراض به Match — ایران مهر افزار" },
+      { title: "اعتراض به Match — تورنو مچ" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

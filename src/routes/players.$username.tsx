@@ -9,15 +9,15 @@ import { parsePublicPlayerUsername } from "@/lib/public-player-profile-contract"
 import { publicPlayerProfileRepository } from "@/lib/public-player-profile-repository";
 
 function playerTitle(gamerTag: string) {
-  return `${gamerTag} | پروفایل بازیکن Turnoment`;
+  return `${gamerTag} | پروفایل بازیکن تورنو مچ`;
 }
 
 function playerDescription(gamerTag: string) {
-  return `پروفایل ${gamerTag} در Turnoment؛ رتبه، امتیاز و نتایج رقابتی منتشرشده این بازیکن را ببین.`;
+  return `پروفایل ${gamerTag} در تورنو مچ؛ رتبه، امتیاز و نتایج رقابتی منتشرشده این بازیکن را ببین.`;
 }
 
-const unavailableTitle = "پروفایل بازیکن در دسترس نیست | Turnoment";
-const unavailableDescription = "این پروفایل عمومی در Turnoment در دسترس نیست. رتبه‌بندی بازیکنان را برای دیدن پروفایل‌های منتشرشده بررسی کن.";
+const unavailableTitle = "پروفایل بازیکن در دسترس نیست | تورنو مچ";
+const unavailableDescription = "این پروفایل عمومی در تورنو مچ در دسترس نیست. رتبه‌بندی بازیکنان را برای دیدن پروفایل‌های منتشرشده بررسی کن.";
 
 export const Route = createFileRoute("/players/$username")({
   ssr: true,
@@ -39,7 +39,7 @@ export const Route = createFileRoute("/players/$username")({
           { property: "og:title", content: unavailableTitle },
           { property: "og:description", content: unavailableDescription },
           { property: "og:type", content: "website" },
-          { property: "og:site_name", content: "Turnoment" },
+          { property: "og:site_name", content: "تورنو مچ" },
           { name: "twitter:card", content: "summary" },
         ],
       };
@@ -59,7 +59,7 @@ export const Route = createFileRoute("/players/$username")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
-        { property: "og:site_name", content: "Turnoment" },
+        { property: "og:site_name", content: "تورنو مچ" },
         { property: "og:url", content: canonical },
         ...(profile.avatarUrl ? [{ property: "og:image", content: profile.avatarUrl }] : []),
         { name: "twitter:card", content: "summary" },

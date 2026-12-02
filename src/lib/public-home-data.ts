@@ -133,3 +133,4 @@ export class MockPublicHomeRepository implements PublicHomeRepository {
 export function getPublicHomeFixture(): PublicHomePageData {
   return structuredClone(fixture);
 }
+
